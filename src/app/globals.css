@@ -1,0 +1,253 @@
+@import "tailwindcss";
+
+/*
+ * Jetons de la charte graphique Investnow (docs/charte-graphique.md).
+ * La palette par défaut de Tailwind est retirée : seules les couleurs de la
+ * charte existent (bg-ink, text-muted, border-line…).
+ */
+@theme {
+  /* ---- Couleurs (charte §3) ---- */
+  --color-*: initial;
+  --color-ink: #0b0b0c;
+  --color-white: #ffffff;
+  --color-accent: #12ff00;
+  --color-surface: #f5f5f7;
+  --color-surface-dark: #17171a;
+  --color-muted: #55565a;
+  --color-muted-dark: #a6a6ab;
+  --color-soft-dark: #d6d6db;
+  --color-line: #e2e2e7;
+  --color-line-strong: #dcdce1;
+  --color-pill-border: #c2c2c8;
+  --color-placeholder-border: #9a9aa3;
+  --color-input-border: #8a8a91;
+  --color-line-dark: #3a3a3f;
+  --color-line-dark-strong: #5a5a61;
+  --color-admin-active: #2a2a2e;
+  --color-chart-mid: #6e6e73;
+
+  /* ---- Familles (charte §4) ---- */
+  --font-sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+
+  /* ---- Tableau typographique (charte §4) ---- */
+  --text-display: clamp(42px, 5.5vw, 80px);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.024em;
+  --text-display--font-weight: 700;
+
+  --text-page: clamp(32px, 3.4vw, 48px);
+  --text-page--line-height: 1.06;
+  --text-page--letter-spacing: -0.02em;
+  --text-page--font-weight: 700;
+
+  --text-page-lg: clamp(40px, 5vw, 72px);
+  --text-page-lg--line-height: 1.03;
+  --text-page-lg--letter-spacing: -0.024em;
+  --text-page-lg--font-weight: 700;
+
+  --text-section: clamp(32px, 3.9vw, 56px);
+  --text-section--line-height: 1.06;
+  --text-section--letter-spacing: -0.02em;
+  --text-section--font-weight: 700;
+
+  --text-card: clamp(26px, 2.5vw, 36px);
+  --text-card--line-height: 1.1;
+  --text-card--letter-spacing: -0.02em;
+  --text-card--font-weight: 700;
+
+  --text-item: 26px;
+  --text-item--line-height: 1.15;
+  --text-item--letter-spacing: -0.012em;
+  --text-item--font-weight: 600;
+
+  --text-stat: 40px;
+  --text-stat--line-height: 1.1;
+  --text-stat--letter-spacing: -0.02em;
+  --text-stat--font-weight: 600;
+
+  --text-lead: clamp(17px, 1.45vw, 21px);
+  --text-lead--line-height: 1.5;
+
+  --text-body: 17px;
+  --text-body--line-height: 1.5;
+
+  --text-small: 15px;
+  --text-small--line-height: 1.5;
+
+  --text-eyebrow: 14px;
+  --text-eyebrow--line-height: 1.5;
+  --text-eyebrow--letter-spacing: 0.06em;
+  --text-eyebrow--font-weight: 600;
+
+  /* Libellé : majuscules à poser avec la classe `uppercase`. */
+  --text-label: 12px;
+  --text-label--line-height: 1.5;
+  --text-label--letter-spacing: 0.06em;
+  --text-label--font-weight: 600;
+
+  --text-pastille: 13px;
+  --text-pastille--line-height: 1;
+  --text-pastille--font-weight: 600;
+
+  /* ---- Rayons (charte §6) ---- */
+  --radius-pill: 999px;
+  --radius-card: 28px;
+  --radius-card-lg: 32px;
+  --radius-media: 24px;
+  --radius-field: 14px;
+  --radius-info: 16px;
+
+  /* ---- Espacements et grille (charte §5) ---- */
+  --spacing-gutter: clamp(20px, 4vw, 56px);
+  --spacing-section: clamp(64px, 8vw, 120px);
+  --spacing-page-top: clamp(56px, 7vw, 104px);
+  --spacing-stack: clamp(32px, 4vw, 56px);
+  --container-page: 1280px;
+  --container-reading: 720px;
+}
+
+/*
+ * Couleurs qui dépendent du fond (blanc, surface ou noir).
+ * Les utilitaires tone-white / tone-surface / tone-dark (posés par Section,
+ * Card, SiteFooter, AdminHeader) redéfinissent ces variables : les composants
+ * s'adaptent seuls et le vert ne peut pas apparaître en texte sur fond clair.
+ */
+@theme inline {
+  --color-fg-muted: var(--tone-muted);
+  --color-fg-lead: var(--tone-lead);
+  --color-divider: var(--tone-line);
+  --color-chip: var(--tone-chip);
+  --color-media: var(--tone-media);
+  --color-media-border: var(--tone-media-border);
+  --color-media-text: var(--tone-media-text);
+  --color-eyebrow-accent: var(--tone-eyebrow-accent);
+  --color-check: var(--tone-check);
+}
+
+@utility tone-white {
+  color: var(--color-ink);
+  --tone-muted: var(--color-muted);
+  --tone-lead: var(--color-muted);
+  --tone-line: var(--color-line);
+  --tone-chip: var(--color-surface);
+  --tone-media: var(--color-surface);
+  --tone-media-border: var(--color-placeholder-border);
+  --tone-media-text: var(--color-muted);
+  --tone-eyebrow-accent: var(--color-muted);
+  --tone-check: var(--color-ink);
+}
+
+@utility tone-surface {
+  color: var(--color-ink);
+  --tone-muted: var(--color-muted);
+  --tone-lead: var(--color-muted);
+  --tone-line: var(--color-line-strong);
+  --tone-chip: var(--color-white);
+  --tone-media: var(--color-white);
+  --tone-media-border: var(--color-placeholder-border);
+  --tone-media-text: var(--color-muted);
+  --tone-eyebrow-accent: var(--color-muted);
+  --tone-check: var(--color-ink);
+}
+
+@utility tone-dark {
+  color: var(--color-white);
+  --tone-muted: var(--color-muted-dark);
+  --tone-lead: var(--color-soft-dark);
+  --tone-line: var(--color-line-dark);
+  --tone-chip: var(--color-surface-dark);
+  --tone-media: var(--color-surface-dark);
+  --tone-media-border: var(--color-line-dark-strong);
+  --tone-media-text: var(--color-muted-dark);
+  --tone-eyebrow-accent: var(--color-accent);
+  --tone-check: var(--color-accent);
+}
+
+/* Grilles de la charte : cartes (300 px mini) et chiffres clés (240 px mini). */
+@utility grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 24px;
+}
+
+@utility grid-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 24px;
+}
+
+@layer base {
+  :root {
+    /* Valeurs par défaut : fond blanc. */
+    --tone-muted: var(--color-muted);
+    --tone-lead: var(--color-muted);
+    --tone-line: var(--color-line);
+    --tone-chip: var(--color-surface);
+    --tone-media: var(--color-surface);
+    --tone-media-border: var(--color-placeholder-border);
+    --tone-media-text: var(--color-muted);
+    --tone-eyebrow-accent: var(--color-muted);
+    --tone-check: var(--color-ink);
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    background-color: var(--color-white);
+    color: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-white);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  dd,
+  figcaption {
+    text-wrap: pretty;
+  }
+
+  /*
+   * Focus visible : contour ink 3 px, décalage 2 px (charte §8).
+   * Le liseré blanc (repris des maquettes) garde le contour lisible sur fond noir.
+   */
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--color-white);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  select:not(:disabled),
+  label:has(input[type="checkbox"]:not(:disabled)) {
+    cursor: pointer;
+  }
+
+  ::placeholder {
+    color: var(--color-muted);
+    opacity: 1;
+  }
+}

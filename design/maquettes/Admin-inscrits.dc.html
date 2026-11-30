@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Investnow · Inscrits à la session</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*,*::before,*::after{box-sizing:border-box}
+a{color:inherit;text-decoration:none}a:hover{opacity:.8}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #0B0B0C;outline-offset:2px;box-shadow:0 0 0 2px #fff}
+</style>
+</helmet>
+<div style="container-type: inline-size; background: #FFFFFF; color: #0B0B0C; font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif; font-size: 17px; line-height: 1.5">
+<header style="background: #0B0B0C; color: #FFFFFF">
+<div style="width: 100%; max-width: 1280px; margin: 0 auto; padding: 12px clamp(20px, 4cqw, 56px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 32px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px">
+<a href="Admin-sessions.dc.html" aria-label="Investnow, administration" style="display: flex; align-items: center; min-height: 48px"><img src="/_blob/92d166fa75edfd68c401697756d96cf8" alt="Investnow" style="display: block; height: 28px; width: auto"></a>
+<span style="display: inline-flex; align-items: center; min-height: 30px; padding: 0 12px; border-radius: 999px; background: {{accent}}; color: #0B0B0C; font-size: 13px; font-weight: 600">Administration</span>
+</div>
+<nav aria-label="Menu administration" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px">
+<a href="Admin-sessions.dc.html" aria-current="page" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; background: #2A2A2E; font-size: 15px; font-weight: 600">Sessions</a>
+<a href="Admin-actualites.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; font-size: 15px; font-weight: 500">Actualités</a>
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; font-size: 15px; font-weight: 500">Voir le site</a>
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; font-size: 15px; font-weight: 500; color: #D6D6DB">Déconnexion</a>
+</nav>
+</div>
+</header>
+<main>
+<section style="background: #F5F5F7; min-height: 860px">
+<div style="width: 100%; max-width: 1280px; margin: 0 auto; padding-inline: clamp(20px, 4cqw, 56px); padding-block: 20px clamp(64px, 8cqw, 120px); display: flex; flex-direction: column; gap: 24px">
+<nav aria-label="Fil d'Ariane" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; font-size: 15px; color: #55565A">
+<a href="Admin-sessions.dc.html" style="display: inline-flex; align-items: center; min-height: 44px">Sessions</a><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+<span aria-current="page" style="color: #0B0B0C; font-weight: 500">Inscrits</span>
+</nav>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 40px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #55565A">Gestion de projet · [Dates de la session]</p>
+<h1 style="margin: 0; font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; font-weight: 700; font-size: clamp(32px, 3.4cqw, 48px); line-height: 1.06; letter-spacing: -0.02em; text-wrap: balance">Inscrits à la session</h1>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<button type="button" style="display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 56px; padding: 0 28px; border-radius: 999px; background: #0B0B0C; color: #FFFFFF; font-size: 17px; font-weight: 600; min-height: 52px; padding: 0 24px; border: 0; font-family: inherit; cursor: pointer">Renvoyer le lien par e-mail</button>
+<a href="Admin-session.dc.html" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid #0B0B0C; background: #FFFFFF; color: #0B0B0C; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer; min-height: 52px; padding: 0 24px; font-size: 17px">Modifier la session</a>
+</div>
+</div>
+<dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 24px">
+<div style="display: flex; flex-direction: column; padding: clamp(24px, 3cqw, 40px); border-radius: 28px; background: #FFFFFF; padding: 24px; flex-direction: column-reverse; gap: 6px"><dt style="margin: 0; font-size: 15px; color: #55565A">membres inscrits</dt><dd style="margin: 0; font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; font-weight: 600; font-size: 36px; line-height: 1.1; letter-spacing: -0.02em">[Nombre]</dd></div>
+<div style="display: flex; flex-direction: column; padding: clamp(24px, 3cqw, 40px); border-radius: 28px; background: #FFFFFF; padding: 24px; flex-direction: column-reverse; gap: 6px"><dt style="margin: 0; font-size: 15px; color: #55565A">lien de la session, envoyé par e-mail</dt><dd style="margin: 0; font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; font-weight: 600; font-size: 36px; line-height: 1.1; letter-spacing: -0.02em">Ajouté</dd></div>
+<div style="display: flex; flex-direction: column; padding: clamp(24px, 3cqw, 40px); border-radius: 28px; background: #FFFFFF; padding: 24px; flex-direction: column-reverse; gap: 6px"><dt style="margin: 0; font-size: 15px; color: #55565A">inscriptions</dt><dd style="margin: 0; font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; font-weight: 600; font-size: 36px; line-height: 1.1; letter-spacing: -0.02em">Ouvertes</dd></div>
+</dl>
+<div style="display: flex; flex-direction: column; padding: clamp(24px, 3cqw, 40px); border-radius: 28px; background: #FFFFFF; padding: 8px clamp(12px, 2cqw, 28px) 12px; overflow-x: auto">
+<table style="width: 100%; min-width: 640px; border-collapse: collapse; text-align: left">
+<thead>
+<tr><th scope="col" style="padding: 16px 12px; border-bottom: 1px solid #0B0B0C; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #55565A; white-space: nowrap">Nom et prénom</th><th scope="col" style="padding: 16px 12px; border-bottom: 1px solid #0B0B0C; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #55565A; white-space: nowrap">Adresse e-mail</th><th scope="col" style="padding: 16px 12px; border-bottom: 1px solid #0B0B0C; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #55565A; white-space: nowrap">Inscrit le</th></tr>
+</thead>
+<tbody>
+<tr><td style="padding: 14px 12px; border-bottom: 1px solid #E2E2E7; font-size: 16px; vertical-align: middle; font-weight: 600">[Nom et prénom]</td><td style="padding: 14px 12px; border-bottom: 1px solid #E2E2E7; font-size: 16px; vertical-align: middle">[Adresse e-mail]</td><td style="padding: 14px 12px; border-bottom: 1px solid #E2E2E7; font-size: 16px; vertical-align: middle">[Date d'inscription]</td></tr>
+<tr><td style="padding: 14px 12px; border-bottom: 1px solid #E2E2E7; font-size: 16px; vertical-align: middle; font-weight: 600">[Nom et prénom]</td><td style="padding: 14px 12px; border-bottom: 1px solid #E2E2E7; font-size: 16px; vertical-align: middle">[Adresse e-mail]</td><td style="padding: 14px 12px; border-bottom: 1px solid #E2E2E7; font-size: 16px; vertical-align: middle">[Date d'inscription]</td></tr>
+<tr><td style="padding: 14px 12px; border-bottom: 1px solid #E2E2E7; font-size: 16px; vertical-align: middle; font-weight: 600">[Nom et prénom]</td><td style="padding: 14px 12px; border-bottom: 1px solid #E2E2E7; font-size: 16px; vertical-align: middle">[Adresse e-mail]</td><td style="padding: 14px 12px; border-bottom: 1px solid #E2E2E7; font-size: 16px; vertical-align: middle">[Date d'inscription]</td></tr>
+<tr><td style="padding: 14px 12px; border-bottom: 1px solid #E2E2E7; font-size: 16px; vertical-align: middle; font-weight: 600">[Nom et prénom]</td><td style="padding: 14px 12px; border-bottom: 1px solid #E2E2E7; font-size: 16px; vertical-align: middle">[Adresse e-mail]</td><td style="padding: 14px 12px; border-bottom: 1px solid #E2E2E7; font-size: 16px; vertical-align: middle">[Date d'inscription]</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#12FF00","options":["#12FF00","#19E65A","#00C853"]},"$preview":{"width":1440,"height":936}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent ?? '#12FF00' };
+}
+}
+</script>
+</body>
+</html>

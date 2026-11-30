@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Investnow · Créer une session</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*,*::before,*::after{box-sizing:border-box}
+a{color:inherit;text-decoration:none}a:hover{opacity:.8}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #0B0B0C;outline-offset:2px;box-shadow:0 0 0 2px #fff}
+</style>
+</helmet>
+<div style="container-type: inline-size; background: #FFFFFF; color: #0B0B0C; font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif; font-size: 17px; line-height: 1.5">
+<header style="background: #0B0B0C; color: #FFFFFF">
+<div style="width: 100%; max-width: 1280px; margin: 0 auto; padding: 12px clamp(20px, 4cqw, 56px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 32px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px">
+<a href="Admin-sessions.dc.html" aria-label="Investnow, administration" style="display: flex; align-items: center; min-height: 48px"><img src="/_blob/92d166fa75edfd68c401697756d96cf8" alt="Investnow" style="display: block; height: 28px; width: auto"></a>
+<span style="display: inline-flex; align-items: center; min-height: 30px; padding: 0 12px; border-radius: 999px; background: {{accent}}; color: #0B0B0C; font-size: 13px; font-weight: 600">Administration</span>
+</div>
+<nav aria-label="Menu administration" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px">
+<a href="Admin-sessions.dc.html" aria-current="page" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; background: #2A2A2E; font-size: 15px; font-weight: 600">Sessions</a>
+<a href="Admin-actualites.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; font-size: 15px; font-weight: 500">Actualités</a>
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; font-size: 15px; font-weight: 500">Voir le site</a>
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; font-size: 15px; font-weight: 500; color: #D6D6DB">Déconnexion</a>
+</nav>
+</div>
+</header>
+<main>
+<section style="background: #F5F5F7; min-height: 860px">
+<div style="width: 100%; max-width: 1280px; margin: 0 auto; padding-inline: clamp(20px, 4cqw, 56px); max-width: 920px; padding-block: 20px clamp(64px, 8cqw, 120px); display: flex; flex-direction: column; gap: 24px">
+<nav aria-label="Fil d'Ariane" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; font-size: 15px; color: #55565A">
+<a href="Admin-sessions.dc.html" style="display: inline-flex; align-items: center; min-height: 44px">Sessions</a><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+<span aria-current="page" style="color: #0B0B0C; font-weight: 500">Créer une session</span>
+</nav>
+<h1 style="margin: 0; font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; font-weight: 700; font-size: clamp(32px, 3.4cqw, 48px); line-height: 1.06; letter-spacing: -0.02em; text-wrap: balance">Créer une session</h1>
+<div style="display: flex; flex-direction: column; padding: clamp(24px, 3cqw, 40px); border-radius: 28px; background: #FFFFFF; gap: 20px">
+<h2 style="margin: 0; font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; font-weight: 700; font-size: clamp(26px, 2.5cqw, 36px); line-height: 1.1; letter-spacing: -0.02em">La session</h2>
+<div style="display: flex; flex-direction: column; gap: 8px"><label for="as-formation" style="font-size: 15px; font-weight: 600">Formation</label><select id="as-formation" style="width: 100%; height: 52px; padding: 0 16px; border-radius: 14px; border: 1px solid #8A8A91; background: #FFFFFF; color: #0B0B0C; font-family: inherit; font-size: 17px"><option>Gestion de projet</option><option>Gestion des ressources humaines</option><option>Achats et approvisionnement</option><option>QHSE</option><option>Langues</option><option>Finance</option></select></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 8px"><label for="as-debut" style="font-size: 15px; font-weight: 600">Date de début</label><input id="as-debut" type="date" style="width: 100%; height: 52px; padding: 0 16px; border-radius: 14px; border: 1px solid #8A8A91; background: #FFFFFF; color: #0B0B0C; font-family: inherit; font-size: 17px"></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><label for="as-fin" style="font-size: 15px; font-weight: 600">Date de fin</label><input id="as-fin" type="date" style="width: 100%; height: 52px; padding: 0 16px; border-radius: 14px; border: 1px solid #8A8A91; background: #FFFFFF; color: #0B0B0C; font-family: inherit; font-size: 17px"></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px"><label for="as-horaires" style="font-size: 15px; font-weight: 600">Jours et horaires</label><input id="as-horaires" type="text" style="width: 100%; height: 52px; padding: 0 16px; border-radius: 14px; border: 1px solid #8A8A91; background: #FFFFFF; color: #0B0B0C; font-family: inherit; font-size: 17px"><p style="margin: 0; font-size: 15px; color: #55565A">Affichés tels quels sur la fiche de la formation.</p></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><label for="as-formateur" style="font-size: 15px; font-weight: 600">Formateur</label><input id="as-formateur" type="text" style="width: 100%; height: 52px; padding: 0 16px; border-radius: 14px; border: 1px solid #8A8A91; background: #FFFFFF; color: #0B0B0C; font-family: inherit; font-size: 17px"></div>
+</div>
+<div style="display: flex; flex-direction: column; padding: clamp(24px, 3cqw, 40px); border-radius: 28px; background: #FFFFFF; gap: 20px; background: #0B0B0C; color: #FFFFFF">
+<h2 style="margin: 0; font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; font-weight: 700; font-size: clamp(26px, 2.5cqw, 36px); line-height: 1.1; letter-spacing: -0.02em">Le lien de connexion</h2>
+<div style="display: flex; flex-direction: column; gap: 8px"><label for="as-lien" style="font-size: 15px; font-weight: 600">Lien Google Meet ou Zoom</label><input id="as-lien" type="url" placeholder="https://" style="width: 100%; height: 52px; padding: 0 16px; border-radius: 14px; border: 1px solid #8A8A91; background: #FFFFFF; color: #0B0B0C; font-family: inherit; font-size: 17px"><p style="margin: 0; font-size: 15px; color: #A6A6AB">Seuls les membres inscrits à la session voient ce lien. Vous pouvez l'ajouter ou le modifier plus tard.</p></div>
+<label style="display: flex; align-items: center; gap: 12px; min-height: 44px; font-weight: 500"><input type="checkbox" checked style="flex: none; width: 22px; height: 22px; margin: 0; accent-color: {{accent}}">Envoyer le lien par e-mail aux inscrits</label>
+<p style="margin: 0; font-size: 15px; color: #A6A6AB">Chaque membre inscrit à la session reçoit un e-mail avec le lien. Un nouvel e-mail part si vous modifiez le lien.</p>
+</div>
+<div style="display: flex; flex-direction: column; padding: clamp(24px, 3cqw, 40px); border-radius: 28px; background: #FFFFFF; gap: 12px">
+<h2 style="margin: 0; font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; font-weight: 700; font-size: clamp(26px, 2.5cqw, 36px); line-height: 1.1; letter-spacing: -0.02em">Les inscriptions</h2>
+<label style="display: flex; align-items: center; gap: 12px; min-height: 44px; font-weight: 500"><input type="checkbox" checked style="flex: none; width: 22px; height: 22px; margin: 0; accent-color: #0B0B0C">Inscriptions ouvertes</label>
+<p style="margin: 0; font-size: 15px; color: #55565A">L'inscription est libre et gratuite pour tout membre connecté. Décochez pour fermer les inscriptions.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px">
+<a href="Admin-sessions.dc.html" style="display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 56px; padding: 0 28px; border-radius: 999px; background: #0B0B0C; color: #FFFFFF; font-size: 17px; font-weight: 600">Enregistrer la session</a>
+<a href="Admin-sessions.dc.html" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px">Annuler</a>
+</div>
+</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#12FF00","options":["#12FF00","#19E65A","#00C853"]},"$preview":{"width":1440,"height":1634}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent ?? '#12FF00' };
+}
+}
+</script>
+</body>
+</html>

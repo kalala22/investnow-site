@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Investnow · E-mail du lien de session</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*,*::before,*::after{box-sizing:border-box}
+a{color:inherit;text-decoration:none}a:hover{opacity:.8}
+</style>
+</helmet>
+<div style="width: 680px; padding: 32px; display: flex; flex-direction: column; gap: 20px; background: #F5F5F7; color: #0B0B0C; font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif; font-size: 17px; line-height: 1.5">
+<dl style="margin: 0; display: flex; flex-direction: column; gap: 4px; font-size: 14px">
+<div style="display: flex; gap: 12px"><dt style="flex: 0 0 56px; color: #55565A">De</dt><dd style="margin: 0; font-weight: 500">Investnow</dd></div>
+<div style="display: flex; gap: 12px"><dt style="flex: 0 0 56px; color: #55565A">Objet</dt><dd style="margin: 0; font-weight: 600">Le lien de votre session Gestion de projet est disponible</dd></div>
+</dl>
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 22px; padding: 40px; border-radius: 24px; background: #FFFFFF">
+<img src="/_blob/96a2980ebfe0a27b79ef8819dd130724" alt="Investnow" style="display: block; height: 26px; width: auto">
+<h1 style="margin: 12px 0 0; font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; font-weight: 700; font-size: 36px; line-height: 1.08; letter-spacing: -0.02em">Le lien de votre session est disponible.</h1>
+<p style="margin: 0">Bonjour [Prénom],</p>
+<p style="margin: 0">Le lien de connexion de votre session de formation vient d'être ajouté. Le cours a lieu en direct, en ligne.</p>
+<dl style="margin: 0; width: 100%; padding: 6px 24px; border-radius: 16px; background: #F5F5F7; display: flex; flex-direction: column; font-size: 16px">
+<div style="display: flex; gap: 16px; padding: 14px 0"><dt style="flex: 0 0 110px; color: #55565A">Formation</dt><dd style="margin: 0; font-weight: 600">Gestion de projet</dd></div>
+<div style="display: flex; gap: 16px; padding: 14px 0; border-top: 1px solid #DCDCE1"><dt style="flex: 0 0 110px; color: #55565A">Dates</dt><dd style="margin: 0; font-weight: 600">[Dates de la session]</dd></div>
+<div style="display: flex; gap: 16px; padding: 14px 0; border-top: 1px solid #DCDCE1"><dt style="flex: 0 0 110px; color: #55565A">Horaires</dt><dd style="margin: 0; font-weight: 600">[Jours et horaires]</dd></div>
+<div style="display: flex; gap: 16px; padding: 14px 0; border-top: 1px solid #DCDCE1"><dt style="flex: 0 0 110px; color: #55565A">Formateur</dt><dd style="margin: 0; font-weight: 600">[Nom du formateur]</dd></div>
+</dl>
+<a href="#" style="display: inline-flex; align-items: center; gap: 16px; min-height: 60px; padding: 0 10px 0 28px; border-radius: 999px; background: #0B0B0C; color: #FFFFFF; font-size: 17px; font-weight: 600">Rejoindre la session<span aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: {{accent}}; color: #0B0B0C"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></span></a>
+<p style="margin: 0; font-size: 15px; color: #55565A; overflow-wrap: anywhere">Si le bouton ne fonctionne pas, copiez ce lien dans votre navigateur : [Lien Google Meet ou Zoom]</p>
+<p style="margin: 0; font-size: 15px; color: #55565A">Vous retrouvez aussi ce lien à tout moment dans Mon espace.</p>
+</div>
+<p style="margin: 0; padding: 0 8px; font-size: 13px; color: #55565A">Vous recevez cet e-mail parce que vous êtes inscrit à cette session sur le site d'Investnow. Investnow · Kinshasa, République démocratique du Congo</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#12FF00","options":["#12FF00","#19E65A","#00C853"]},"$preview":{"width":680,"height":970}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent ?? '#12FF00' };
+}
+}
+</script>
+</body>
+</html>
