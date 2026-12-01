@@ -73,8 +73,8 @@ export default async function InscritsPage({ params }: Props) {
           {inscrits.map((inscrit) => (
             <tr key={inscrit.inscriptionId}>
               <Td strong>{inscrit.nomEtPrenom}</Td>
-              <Td>{inscrit.email}</Td>
-              <Td>{inscrit.dateInscription}</Td>
+              <Td label="E-mail">{inscrit.email}</Td>
+              <Td label="Inscrit le">{inscrit.dateInscription}</Td>
             </tr>
           ))}
         </tbody>

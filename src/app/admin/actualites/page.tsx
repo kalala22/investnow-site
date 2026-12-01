@@ -47,13 +47,13 @@ export default async function AdminActualitesPage() {
           {articles.map((article) => (
             <tr key={article.id}>
               <Td strong>{article.titre}</Td>
-              <Td>{article.categorieDetail.etiquette}</Td>
+              <Td label="Catégorie">{article.categorieDetail.etiquette}</Td>
               {article.etat === "publie" && article.date ? (
-                <Td>{article.date}</Td>
+                <Td label="Date">{article.date}</Td>
               ) : (
-                <Td muted>Non publié</Td>
+                <Td label="Date" muted>Non publié</Td>
               )}
-              <Td>
+              <Td label="État">
                 <Etat article={article} />
               </Td>
               <Td>

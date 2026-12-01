@@ -18,6 +18,9 @@ const avantages = [
   "Vos sessions et leurs liens dans Mon espace",
 ] as const;
 
+/** Longueur minimale du mot de passe : à aligner sur la règle de l'API AdonisJS quand elle sera branchée. */
+const LONGUEUR_MIN_MOT_DE_PASSE = 8;
+
 type Props = { searchParams: Promise<{ redirect?: string | string[] }> };
 
 export default async function CreerUnComptePage({ searchParams }: Props) {
@@ -32,7 +35,7 @@ export default async function CreerUnComptePage({ searchParams }: Props) {
       stack={false}
       containerClassName="flex flex-wrap items-stretch gap-6 py-[clamp(32px,5vw,80px)]"
     >
-      <div className="flex min-w-0 flex-[1_1_420px] flex-col justify-between gap-12 rounded-card-lg bg-ink p-[clamp(28px,4vw,56px)] tone-dark">
+      <div className="flex min-w-0 flex-[1_1_420px] flex-col justify-between gap-12 rounded-card-lg bg-ink p-[clamp(24px,4vw,56px)] tone-dark">
         <div className="flex flex-col gap-5">
           <Eyebrow accent>Créer un compte</Eyebrow>
           <Heading level="pageLarge">Rejoignez la communauté Investnow.</Heading>
@@ -41,7 +44,8 @@ export default async function CreerUnComptePage({ searchParams }: Props) {
             vos cours en direct.
           </Lead>
         </div>
-        <ul className="m-0 flex list-none flex-col p-0">
+        {/* Masqués sur téléphone, où l'introduction les résume déjà : le formulaire remonte dans le premier écran. */}
+        <ul className="m-0 flex list-none flex-col p-0 max-sm:hidden">
           {avantages.map((avantage) => (
             <li
               key={avantage}
@@ -79,6 +83,8 @@ export default async function CreerUnComptePage({ searchParams }: Props) {
             type="password"
             label="Mot de passe"
             autoComplete="new-password"
+            minLength={LONGUEUR_MIN_MOT_DE_PASSE}
+            hint={`${LONGUEUR_MIN_MOT_DE_PASSE} caractères minimum.`}
             required
           />
           <TextInput
@@ -87,6 +93,7 @@ export default async function CreerUnComptePage({ searchParams }: Props) {
             type="password"
             label="Confirmation du mot de passe"
             autoComplete="new-password"
+            minLength={LONGUEUR_MIN_MOT_DE_PASSE}
             required
           />
           <Checkbox

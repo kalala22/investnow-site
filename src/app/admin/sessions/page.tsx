@@ -36,8 +36,8 @@ export default async function AdminSessionsPage() {
           {sessions.map((session) => (
             <tr key={session.id}>
               <Td strong>{session.intitule}</Td>
-              <Td>{session.dates}</Td>
-              <Td>
+              <Td label="Dates">{session.dates}</Td>
+              <Td label="Lien">
                 {session.lienConnexion ? (
                   <Chip variant="positive">Lien ajouté</Chip>
                 ) : (
@@ -47,13 +47,13 @@ export default async function AdminSessionsPage() {
                   </Chip>
                 )}
               </Td>
-              <Td>
+              <Td label="Inscrits">
                 <TableLink href={`/admin/sessions/${session.id}/inscrits`}>
                   {session.nombreInscrits}
                   <span className="sr-only"> inscrits, {session.intitule}</span>
                 </TableLink>
               </Td>
-              <Td muted={!session.inscriptionsOuvertes}>
+              <Td label="Inscriptions" muted={!session.inscriptionsOuvertes}>
                 {session.inscriptionsOuvertes ? "Ouvertes" : "Fermées"}
               </Td>
               <Td>

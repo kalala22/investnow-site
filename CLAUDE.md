@@ -54,10 +54,24 @@ src/
 | Pages publiques | `.claude/agents/integrateur-pages-publiques.md` | `(site)/` hors compte et espace membre, `components/site/` |
 | Compte, espace membre et admin | `.claude/agents/integrateur-espace-membre-admin.md` | pages de compte, `mon-espace/`, `admin/` (hors layout), `components/espace/`, `emails/` |
 | Gardien de la charte | `.claude/agents/gardien-charte.md` | aucun : relit et rend un rapport |
+| Gestionnaire des commits | `.claude/agents/gestionnaire-commits.md` | aucun fichier du projet : propose les commits, et ne les crée qu'après accord |
 
 Ordre de travail : 1) architecte et contenu en parallèle, 2) les deux intégrateurs en parallèle, 3) le gardien relit tout, 4) corrections.
 
 Règle commune : **un agent ne modifie que son périmètre.** S'il lui manque une brique d'un autre périmètre, il la crée dans son propre dossier et le signale dans son rapport, sans toucher au fichier de l'autre.
+
+## Règle des commits
+
+**Après chaque nouvelle fonctionnalité ou changement terminé** (y compris à la fin d'une série d'agents, après les corrections du gardien), proposer un commit à l'utilisateur :
+
+1. Lancer l'agent `gestionnaire-commits` en mode *Proposer* : il analyse `git status` / `git diff`, regroupe les modifications par intention et rédige le(s) message(s).
+2. Montrer sa proposition à l'utilisateur (fichiers + message) et lui demander s'il valide, modifie ou refuse.
+3. **Ne jamais commiter sans son accord explicite.** S'il valide, relancer l'agent en mode *Valider* avec la proposition acceptée (éventuellement corrigée).
+4. Jamais de `git push` sans demande explicite.
+
+Messages : en français, titre à l'infinitif (« Ajouter… », « Corriger… »), liste à tirets en corps, **aucune ligne `Co-Authored-By: Claude` ni `Generated with Claude Code`** (vérifiée par le skill `verifier-co-auteur`).
+
+Pas de proposition pour une simple question, une lecture ou un rapport sans modification de fichier.
 
 ## Commandes
 

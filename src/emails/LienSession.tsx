@@ -75,7 +75,8 @@ export function LienSessionEmail({
             >
               <tbody>
                 <tr>
-                  <td style={{ padding: 40, backgroundColor: WHITE, borderRadius: 24, textAlign: "left" }}>
+                  {/* Marges latérales de 28 px : le bouton tient sur une ligne dès 360 px de large. */}
+                  <td style={{ padding: "40px 28px", backgroundColor: WHITE, borderRadius: 24, textAlign: "left" }}>
                     {/* eslint-disable-next-line @next/next/no-img-element -- e-mail : pas de next/image */}
                     <img
                       src={logoSrc}
@@ -118,7 +119,7 @@ export function LienSessionEmail({
                     >
                       <tbody>
                         <tr>
-                          <td style={{ padding: "6px 24px" }}>
+                          <td style={{ padding: "6px 20px" }}>
                             <table
                               role="presentation"
                               width="100%"
@@ -130,20 +131,25 @@ export function LienSessionEmail({
                               <tbody>
                                 {details.map((ligne, index) => {
                                   const filet = index > 0 ? `1px solid ${LINE_STRONG}` : "none";
-                                  const cellule: CSSProperties = {
-                                    padding: "14px 0",
-                                    borderTop: filet,
-                                    fontFamily: FONT,
-                                    fontSize: 16,
-                                    lineHeight: 1.5,
-                                    verticalAlign: "top",
-                                  };
+                                  // Libellé au-dessus de la valeur : lisible sur téléphone sans media query
+                                  // (beaucoup de clients mail les ignorent).
                                   return (
                                     <tr key={ligne.terme}>
-                                      <td width={126} style={{ ...cellule, width: 126, color: MUTED }}>
-                                        {ligne.terme}
+                                      <td
+                                        style={{
+                                          padding: "12px 0",
+                                          borderTop: filet,
+                                          fontFamily: FONT,
+                                          lineHeight: 1.5,
+                                        }}
+                                      >
+                                        <span style={{ display: "block", fontSize: 14, color: MUTED }}>
+                                          {ligne.terme}
+                                        </span>
+                                        <span style={{ display: "block", fontSize: 16, fontWeight: 600, color: INK }}>
+                                          {ligne.valeur}
+                                        </span>
                                       </td>
-                                      <td style={{ ...cellule, fontWeight: 600, color: INK }}>{ligne.valeur}</td>
                                     </tr>
                                   );
                                 })}
@@ -168,7 +174,8 @@ export function LienSessionEmail({
                               href={url}
                               style={{
                                 display: "inline-block",
-                                padding: "10px 10px 10px 28px",
+                                padding: "10px 10px 10px 24px",
+                                whiteSpace: "nowrap",
                                 fontFamily: FONT,
                                 fontSize: 17,
                                 fontWeight: 600,
@@ -184,7 +191,7 @@ export function LienSessionEmail({
                                   display: "inline-block",
                                   width: 40,
                                   height: 40,
-                                  marginLeft: 16,
+                                  marginLeft: 12,
                                   borderRadius: 20,
                                   backgroundColor: ACCENT,
                                   color: INK,
