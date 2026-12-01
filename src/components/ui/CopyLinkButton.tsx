@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { CircleCheck } from "lucide-react";
 
 import { Button, type ButtonSize, type ButtonVariant } from "./Button";
 
@@ -19,7 +20,10 @@ export type CopyLinkButtonProps = {
   className?: string;
 };
 
-/** Bouton « Copier le lien » : copie l'adresse et annonce « Lien copié » (aria-live) pendant 2,5 s. */
+/**
+ * Bouton « Copier le lien » : copie l'adresse et annonce « Lien copié » (aria-live) pendant 2,5 s.
+ * Le message apparaît en fondu + 4 px avec une icône de validation ; l'annonce n'attend pas l'animation.
+ */
 export function CopyLinkButton({
   url,
   pageUrl = false,
@@ -30,6 +34,8 @@ export function CopyLinkButton({
   className,
 }: CopyLinkButtonProps) {
   const [copied, setCopied] = useState(false);
+  // Après une première copie, le retour au libellé apparaît aussi en fondu (pas au chargement).
+  const [touched, setTouched] = useState(false);
   const disabled = !url && !pageUrl;
 
   useEffect(() => {
@@ -44,6 +50,7 @@ export function CopyLinkButton({
     try {
       await navigator.clipboard.writeText(value);
       setCopied(true);
+      setTouched(true);
     } catch {
       setCopied(false);
     }
@@ -51,7 +58,18 @@ export function CopyLinkButton({
 
   return (
     <Button variant={variant} size={size} onClick={copy} disabled={disabled} className={className}>
-      <span aria-live="polite">{copied ? copiedLabel : label}</span>
+      <span aria-live="polite" className="inline-flex">
+        {copied ? (
+          <span key="copie" className="inline-flex animate-apparition items-center gap-2">
+            <CircleCheck aria-hidden="true" size={18} strokeWidth={2} className="flex-none" />
+            {copiedLabel}
+          </span>
+        ) : (
+          <span key="libelle" className={touched ? "animate-apparition" : undefined}>
+            {label}
+          </span>
+        )}
+      </span>
     </Button>
   );
 }

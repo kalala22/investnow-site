@@ -19,11 +19,14 @@ const adminNav = [
 
 const itemBase = "inline-flex min-h-11 items-center rounded-pill px-4 text-small hover:bg-admin-active";
 
-/** En-tête de l'espace admin, fond noir : logo fond sombre, pastille « Administration », menu Sessions / Actualités / Voir le site / Déconnexion. */
+/**
+ * En-tête de l'espace admin, fond noir : logo fond sombre, pastille « Administration », menu Sessions / Actualités / Voir le site / Déconnexion.
+ * Reste fixe pendant le fondu enchaîné entre les rubriques (admin-header). Survol des liens instantané (changement de fond, non animé).
+ */
 export function AdminHeader({ logoutHref = "/" }: AdminHeaderProps) {
   const pathname = usePathname() ?? "";
   return (
-    <header className="bg-ink tone-dark">
+    <header className="bg-ink tone-dark [view-transition-name:admin-header]">
       <div className="mx-auto flex w-full max-w-page flex-wrap items-center justify-between gap-x-8 gap-y-1 px-gutter py-3">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
           <Link

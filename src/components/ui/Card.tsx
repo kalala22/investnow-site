@@ -69,7 +69,9 @@ export function Card({
         ? "p-8"
         : "p-[clamp(28px,4vw,56px)]",
     toneClasses[tone],
-    href && "transition-opacity hover:opacity-90",
+    // Carte cliquable : `group` (une icône interne peut avancer, cf. chevronNudge), fondu au survol,
+    // léger enfoncement au clic ; jamais d'ombre.
+    href && "group transition-[opacity,scale] hover:opacity-90 active:scale-[0.99]",
     className,
   );
   if (href) {

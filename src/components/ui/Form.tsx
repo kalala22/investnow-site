@@ -14,7 +14,7 @@ export type FieldProps = {
   label: ReactNode;
   /** Message d'aide sous le champ (15 px, muted). */
   hint?: ReactNode;
-  /** Message d'erreur : affiché en noir gras avec une icône (la charte n'a pas de rouge). */
+  /** Message d'erreur : affiché en noir gras avec une icône (la charte n'a pas de rouge), apparaît en fondu + 4 px. */
   error?: ReactNode;
   /** Mention « (facultatif) » après l'étiquette. */
   optional?: boolean;
@@ -43,7 +43,7 @@ export function Field({ id, label, hint, error, optional, className, children }:
         </p>
       ) : null}
       {error ? (
-        <p id={`${id}-erreur`} className="m-0 flex items-start gap-2 text-small font-semibold">
+        <p id={`${id}-erreur`} className="m-0 flex animate-apparition items-start gap-2 text-small font-semibold">
           <CircleAlert aria-hidden="true" size={18} strokeWidth={2} className="mt-0.5 flex-none" />
           <span>{error}</span>
         </p>

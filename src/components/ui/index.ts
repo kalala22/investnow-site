@@ -24,3 +24,4 @@ export type { StatItemProps, StatListProps } from "./Stat";
 export { Breadcrumb } from "./Breadcrumb";
 export type { BreadcrumbProps, BreadcrumbItem } from "./Breadcrumb";
 export { cx } from "./cx";
+export { chevronNudge, arrowNudge } from "./motion";

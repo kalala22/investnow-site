@@ -24,7 +24,7 @@ export function PillLink({ href, active = false, scroll, className, children }: 
       scroll={scroll}
       aria-current={active ? "page" : undefined}
       className={cx(
-        "inline-flex min-h-11 items-center rounded-pill border px-[18px] text-small hover:opacity-80",
+        "inline-flex min-h-11 items-center rounded-pill border px-[18px] text-small transition-[opacity,scale] hover:opacity-80 active:scale-[0.98]",
         active ? "border-ink bg-ink font-semibold text-white" : "border-pill-border bg-white font-medium text-ink",
         className,
       )}

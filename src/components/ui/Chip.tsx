@@ -69,7 +69,7 @@ export function Chip({
     fontWeight === "medium" ? "font-medium" : "font-semibold",
     wrap ? "py-1 leading-tight whitespace-normal" : "leading-none whitespace-nowrap",
     variantClasses[variant],
-    href && "min-h-11 hover:opacity-80",
+    href && "min-h-11 transition-[opacity,scale] hover:opacity-80 active:scale-[0.98]",
     className,
   );
   if (href) {

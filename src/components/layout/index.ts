@@ -9,3 +9,4 @@ export { SiteFooter } from "./SiteFooter";
 export { AdminHeader } from "./AdminHeader";
 export type { AdminHeaderProps } from "./AdminHeader";
 export { SkipLink } from "./SkipLink";
+export { PageTransition } from "./PageTransition";

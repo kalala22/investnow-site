@@ -16,6 +16,7 @@ export type StatusFormProps = Omit<ComponentPropsWithoutRef<"form">, "action" | 
 /**
  * Vrai <form> qui affiche un message de statut après l'envoi.
  * La zone role="status" existe dès le départ (annonce fiable) et ne prend pas de place tant qu'elle est vide.
+ * Le message apparaît en fondu + 4 px (200 ms) ; l'annonce est immédiate.
  */
 export function StatusForm({ action, statusMessage, children, ...rest }: StatusFormProps) {
   const [sent, setSent] = useState(false);
@@ -44,7 +45,7 @@ export function StatusForm({ action, statusMessage, children, ...rest }: StatusF
       {children}
       <div role="status" className="empty:absolute">
         {sent ? (
-          <p className="m-0 flex items-start gap-2 text-small font-semibold">
+          <p className="m-0 flex animate-apparition items-start gap-2 text-small font-semibold">
             <CircleCheck aria-hidden="true" size={18} strokeWidth={2} className="mt-0.5 flex-none" />
             <span>{statusMessage}</span>
           </p>

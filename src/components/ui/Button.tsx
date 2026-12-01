@@ -66,7 +66,8 @@ function buttonClasses(
 ) {
   const isLink = variant === "link";
   return cx(
-    "inline-flex items-center text-center font-semibold transition-opacity hover:opacity-80",
+    // Mouvement (charte §11) : fondu au survol, enfoncement au clic, 150 ms ; le contour de focus n'est pas animé.
+    "group/btn inline-flex items-center text-center font-semibold transition-[opacity,scale] hover:opacity-80 active:not-disabled:scale-[0.98]",
     "disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50",
     variantClasses[variant],
     isLink
@@ -81,6 +82,15 @@ function buttonClasses(
     className,
   );
 }
+
+// Icône qui avance de 2 px au survol et au focus clavier du bouton (désactivé : immobile).
+const iconMotion = {
+  arrow:
+    "transition-transform group-hover/btn:not-group-disabled/btn:translate-x-0.5 group-hover/btn:not-group-disabled/btn:-translate-y-0.5 " +
+    "group-focus-visible/btn:translate-x-0.5 group-focus-visible/btn:-translate-y-0.5",
+  chevron:
+    "transition-transform group-hover/btn:not-group-disabled/btn:translate-x-0.5 group-focus-visible/btn:translate-x-0.5",
+};
 
 function ButtonContent({
   variant,
@@ -104,7 +114,12 @@ function ButtonContent({
             variant === "accent" ? "bg-ink text-accent" : "bg-accent text-ink",
           )}
         >
-          <ArrowUpRight size={18} strokeWidth={2.4} />
+          {/* Le disque vert ne bouge pas : seule la flèche noire avance (flèche verte sur disque noir : immobile). */}
+          <ArrowUpRight
+            size={18}
+            strokeWidth={2.4}
+            className={variant === "accent" ? undefined : iconMotion.arrow}
+          />
         </span>
       </>
     );
@@ -113,7 +128,14 @@ function ButtonContent({
   return (
     <>
       <span>{children}</span>
-      {Icon ? <Icon aria-hidden="true" size={18} strokeWidth={2.2} className="flex-none" /> : null}
+      {Icon ? (
+        <Icon
+          aria-hidden="true"
+          size={18}
+          strokeWidth={2.2}
+          className={cx("flex-none", icon === "arrow" ? iconMotion.arrow : iconMotion.chevron)}
+        />
+      ) : null}
     </>
   );
 }

@@ -108,6 +108,39 @@
 }
 
 /*
+ * Jetons de mouvement (charte §11). `static` : toujours émis dans :root, même
+ * s'ils ne servent qu'au CSS des transitions entre pages.
+ * --ease-out remplace la courbe par défaut de Tailwind (utilitaire `ease-out`).
+ * Durées : utilitaires duration-fast / duration-base / duration-slow (namespace
+ * --transition-duration-*) ; sans utilitaire duration-*, une transition prend
+ * --duration-fast et --ease-out (valeurs par défaut de Tailwind redéfinies).
+ */
+@theme static {
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 300ms;
+  /* Entrée de la nouvelle page dans le fondu enchaîné (après la sortie de 150 ms). */
+  --duration-enter: 210ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+
+  --transition-duration-fast: var(--duration-fast);
+  --transition-duration-base: var(--duration-base);
+  --transition-duration-slow: var(--duration-slow);
+  --default-transition-duration: var(--duration-fast);
+  --default-transition-timing-function: var(--ease-out);
+
+  /* Message qui apparaît (« Lien copié », statut, erreur) : fondu + 4 px, 200 ms. Classe `animate-apparition`. */
+  --animate-apparition: apparition var(--duration-base) var(--ease-out) both;
+
+  @keyframes apparition {
+    from {
+      opacity: 0;
+      translate: 0 4px;
+    }
+  }
+}
+
+/*
  * Couleurs qui dépendent du fond (blanc, surface ou noir).
  * Les utilitaires tone-white / tone-surface / tone-dark (posés par Section,
  * Card, SiteFooter, AdminHeader) redéfinissent ces variables : les composants
@@ -249,5 +282,143 @@
   ::placeholder {
     color: var(--color-muted);
     opacity: 1;
+  }
+}
+
+/*
+ * Apparition au défilement (charte §11, pages publiques) : classe `revele` sur
+ * un bloc d'une section (carte, colonne…), fondu + glissement de 16 px quand il
+ * entre dans l'écran. CSS natif, piloté par le défilement.
+ * Jamais sur le premier écran (bandeau d'accueil, en-tête de page), ni sur les
+ * formulaires, l'espace membre ou l'admin.
+ * Contenu visible par défaut : rien n'est masqué hors de @supports, ni avec
+ * « réduire les animations ».
+ */
+@keyframes revele {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+
+@utility revele {
+  @supports (animation-timeline: view()) {
+    animation: revele linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 40%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/*
+ * Transitions entre pages (charte §11) : <PageTransition> (components/layout)
+ * pose la classe de view transition `page` autour du contenu de chaque page.
+ * Sans prise en charge de l'API View Transitions, la page change sans animation.
+ */
+
+/* Les clics passent pendant la transition. */
+::view-transition {
+  pointer-events: none;
+}
+
+/* Le reste du document (fond, pied de page) change sans fondu : seule la page s'anime. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+/* En-têtes ancrés (view-transition-name posé par SiteHeader et AdminHeader). */
+::view-transition-group(site-header),
+::view-transition-group(admin-header) {
+  animation: none;
+  z-index: 100;
+}
+
+::view-transition-old(site-header),
+::view-transition-old(admin-header) {
+  display: none;
+}
+
+::view-transition-new(site-header),
+::view-transition-new(admin-header) {
+  animation: none;
+}
+
+/* Fondu enchaîné : sortie 150 ms, entrée 210 ms décalée de 150 ms. */
+::view-transition-old(.page) {
+  animation: var(--duration-fast) var(--ease-out) both vt-sortie;
+}
+
+::view-transition-new(.page) {
+  animation: var(--duration-enter) var(--ease-out) var(--duration-fast) both vt-entree;
+}
+
+/*
+ * Élément partagé (carte → en-tête de fiche ou d'article) :
+ * <ViewTransition name="formation-{slug}" share="morph" default="none">.
+ * Déplacement et changement de taille en 300 ms ; le texte n'est pas étiré.
+ */
+::view-transition-group(.morph) {
+  animation-duration: var(--duration-slow);
+  animation-timing-function: var(--ease-out);
+  z-index: 50;
+}
+
+::view-transition-old(.morph),
+::view-transition-new(.morph) {
+  height: 100%;
+  width: auto;
+  object-fit: none;
+}
+
+::view-transition-old(.morph) {
+  animation: var(--duration-fast) var(--ease-out) both vt-sortie;
+}
+
+::view-transition-new(.morph) {
+  animation: var(--duration-slow) var(--ease-out) both vt-entree;
+}
+
+@keyframes vt-sortie {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-entree {
+  from {
+    opacity: 0;
+  }
+}
+
+/*
+ * « Réduire les animations » : toutes les durées tombent à 0, transitions entre
+ * pages comprises ; les états changent, rien ne bouge.
+ */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+    --duration-enter: 0ms;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-image-pair(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
   }
 }
