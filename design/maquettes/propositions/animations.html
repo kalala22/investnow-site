@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposition — Mouvement et animations (Investnow)</title>
+<!--
+  STATUT : APPROUVÉE — 1er décembre 2026
+  Objet : démonstration des animations décrites dans docs/charte-graphique.md §11 « Mouvement ».
+  Approuvée par l'utilisateur le 1er décembre 2026.
+  Fichier autonome : ouvrir dans un navigateur depuis le dépôt (les polices sont lues dans node_modules).
+-->
+<style>
+@import url("../../../node_modules/@fontsource/inter/400.css");
+@import url("../../../node_modules/@fontsource/inter/500.css");
+@import url("../../../node_modules/@fontsource/inter/600.css");
+@import url("../../../node_modules/@fontsource/inter/700.css");
+@import url("../../../node_modules/@fontsource/inter-tight/600.css");
+@import url("../../../node_modules/@fontsource/inter-tight/700.css");
+
+:root {
+  --ink: #0b0b0c; --white: #fff; --accent: #12ff00; --surface: #f5f5f7; --surface-dark: #17171a;
+  --muted: #55565a; --muted-dark: #a6a6ab; --soft-dark: #d6d6db; --line: #e2e2e7;
+  --pill-border: #c2c2c8; --input-border: #8a8a91; --line-dark: #3a3a3f; --line-dark-strong: #5a5a61;
+  --font-sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+
+  /* ---- Jetons de mouvement (charte §11) ---- */
+  --k: 1; /* multiplicateur de démonstration : « Ralentir » le passe à 5 */
+  --duration-fast: calc(150ms * var(--k));
+  --duration-base: calc(200ms * var(--k));
+  --duration-slow: calc(300ms * var(--k));
+  --duration-enter: calc(210ms * var(--k));
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+}
+html.lent { --k: 5; }
+
+/* Préférence « réduire les animations » : réelle (système) ou simulée (bouton de la barre). */
+@media (prefers-reduced-motion: reduce) {
+  :root { --duration-fast: 0ms; --duration-base: 0ms; --duration-slow: 0ms; --duration-enter: 0ms; }
+}
+html.reduit { --duration-fast: 0ms; --duration-base: 0ms; --duration-slow: 0ms; --duration-enter: 0ms; }
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--font-sans); font-size: 17px; line-height: 1.5; color: var(--ink); background: var(--white); }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; }
+p { margin: 0; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.dark :focus-visible { outline-color: var(--white); }
+svg { flex: none; }
+
+/* ---------- Bandeau de la proposition ---------- */
+.statut { background: var(--ink); color: var(--white); padding: 20px clamp(20px, 4vw, 56px); display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; justify-content: space-between; }
+.statut strong { color: var(--accent); }
+.barre { position: sticky; top: 0; z-index: 10; background: var(--white); border-bottom: 1px solid var(--line); padding: 10px clamp(20px, 4vw, 56px); display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; font-size: 15px; }
+.barre label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; cursor: pointer; }
+.barre input { width: 22px; height: 22px; accent-color: var(--ink); }
+.barre .note { color: var(--muted); }
+
+main { max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px) 120px; }
+section.demo { padding-top: clamp(56px, 7vw, 96px); display: flex; flex-direction: column; gap: 24px; }
+.eyebrow { font-size: 14px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+h2 { font-size: clamp(28px, 3vw, 40px); line-height: 1.08; letter-spacing: -.02em; font-weight: 700; }
+.intro { max-width: 720px; color: var(--muted); }
+.spec { font-size: 15px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; max-width: 900px; }
+.spec code { font-size: 14px; background: var(--surface); padding: 1px 6px; border-radius: 6px; color: var(--ink); }
+.zone { background: var(--surface); border-radius: 28px; padding: clamp(24px, 3vw, 40px); display: flex; flex-wrap: wrap; gap: 20px 28px; align-items: center; }
+.zone.dark { background: var(--ink); color: var(--white); }
+
+/* ---------- 1. Boutons ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 24px;
+  border-radius: 999px; border: 1px solid transparent; font: 600 17px/1 var(--font-sans);
+  text-decoration: none; cursor: pointer;
+  transition: opacity var(--duration-fast) var(--ease-out), scale var(--duration-fast) var(--ease-out);
+}
+.btn:hover { opacity: .8; }
+.btn:active { scale: .98; }
+.btn-primaire { background: var(--ink); color: var(--white); }
+.btn-accent { background: var(--accent); color: var(--ink); }
+.btn-contour { background: var(--white); color: var(--ink); border-color: var(--ink); }
+.btn-contour-sombre { background: transparent; color: var(--white); border-color: var(--line-dark-strong); }
+.btn-lien { padding: 0; min-height: 44px; background: none; color: inherit; text-decoration: underline; text-underline-offset: 4px; }
+.btn-pastille { padding: 6px 22px 6px 6px; gap: 14px; background: var(--ink); color: var(--white); }
+.btn-pastille .disque { width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: var(--ink); display: inline-flex; align-items: center; justify-content: center; }
+
+/* Flèche qui avance de 2 px (diagonale) ou chevron qui avance de 2 px (horizontal). */
+.fleche, .chevron { transition: translate var(--duration-fast) var(--ease-out); }
+.btn:hover .fleche, .btn:focus-visible .fleche, .carte:hover .fleche, .carte:focus-visible .fleche { translate: 2px -2px; }
+.btn:hover .chevron, .btn:focus-visible .chevron, .carte:hover .chevron, .carte:focus-visible .chevron { translate: 2px 0; }
+
+/* ---------- 2. Carte de formation ---------- */
+.carte {
+  display: flex; flex-direction: column; gap: 12px; width: min(100%, 400px); min-height: 380px;
+  background: var(--white); border-radius: 28px; padding: 32px; color: inherit; text-decoration: none;
+  transition: opacity var(--duration-fast) var(--ease-out), scale var(--duration-fast) var(--ease-out);
+}
+.carte:hover { opacity: .9; }
+.carte:active { scale: .99; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border-radius: 999px; background: var(--surface); font-size: 13px; font-weight: 600; }
+.carte h3 { margin-top: 8px; font-size: 28px; line-height: 1.12; font-weight: 600; letter-spacing: -.012em; }
+.carte .resume { color: var(--muted); }
+.carte .pied { margin-top: auto; border-top: 1px solid var(--line); padding-top: 20px; display: flex; flex-direction: column; gap: 6px; }
+.label { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.carte .voir { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 600; }
+
+/* ---------- 3. Menu mobile ---------- */
+.telephone { width: 390px; max-width: 100%; height: 520px; border: 1px solid var(--line); border-radius: 28px; overflow: hidden; background: var(--white); position: relative; }
+.tel-entete { display: flex; align-items: center; justify-content: space-between; padding: 8px 20px; border-bottom: 1px solid var(--line); background: var(--white); position: relative; z-index: 2; }
+.logo { font: 700 20px var(--font-display); letter-spacing: -.02em; display: inline-flex; min-height: 48px; align-items: center; }
+.logo span { color: var(--ink); background: var(--accent); padding: 0 4px; border-radius: 4px; margin-left: 2px; }
+.btn-menu { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--surface); color: var(--ink); display: inline-grid; place-items: center; cursor: pointer; }
+.btn-menu svg { grid-area: 1 / 1; transition: opacity var(--duration-fast) var(--ease-out), rotate var(--duration-base) var(--ease-out); }
+.btn-menu .ico-fermer { opacity: 0; rotate: -90deg; }
+.btn-menu[aria-expanded="true"] .ico-ouvrir { opacity: 0; rotate: 90deg; }
+.btn-menu[aria-expanded="true"] .ico-fermer { opacity: 1; rotate: 0deg; }
+
+/* Ouverture : @starting-style + transition-behavior: allow-discrete (Tailwind : starting: et transition-discrete). */
+.menu-mobile {
+  display: block; border-bottom: 1px solid var(--line); background: var(--white); padding: 0 20px 12px;
+  opacity: 1; translate: 0 0;
+  transition: opacity var(--duration-base) var(--ease-out), translate var(--duration-base) var(--ease-out), display var(--duration-base) allow-discrete;
+}
+.menu-mobile[hidden] { display: none; opacity: 0; translate: 0 -8px; transition-duration: var(--duration-fast); }
+@starting-style { .menu-mobile:not([hidden]) { opacity: 0; translate: 0 -8px; } }
+.menu-mobile a { display: flex; align-items: center; min-height: 56px; border-bottom: 1px solid var(--line); font: 600 22px var(--font-display); color: var(--ink); text-decoration: none; }
+.menu-mobile a.actif { text-decoration: underline 2px; text-underline-offset: 8px; }
+.menu-mobile .connexion { font: 500 17px var(--font-sans); color: var(--muted); border-bottom: 0; }
+.tel-page { padding: 32px 20px; display: flex; flex-direction: column; gap: 12px; }
+.tel-page h1 { font-size: 36px; line-height: 1.05; letter-spacing: -.02em; }
+
+/* ---------- 4. Retours d'action ---------- */
+.apparait { animation: apparition var(--duration-base) var(--ease-out) both; }
+@keyframes apparition { from { opacity: 0; translate: 0 4px; } }
+.copier { position: relative; }
+.copier .etat { display: inline-flex; align-items: center; gap: 8px; }
+.statut-msg { display: flex; gap: 8px; align-items: flex-start; font-size: 15px; font-weight: 700; }
+.formulaire { display: flex; flex-direction: column; gap: 10px; width: min(100%, 420px); }
+.formulaire label { font-size: 15px; font-weight: 600; }
+.champ { height: 52px; border: 1px solid var(--input-border); border-radius: 14px; padding: 0 16px; font: 17px var(--font-sans); background: var(--white); }
+.champ[aria-invalid="true"] { border: 2px solid var(--ink); }
+.erreur { display: flex; gap: 8px; align-items: flex-start; font-size: 15px; font-weight: 700; }
+.zone-statut:empty, .zone-erreur:empty { display: none; }
+
+/* ---------- 5. Transitions entre pages ---------- */
+.navigateur { width: 100%; border: 1px solid var(--line); border-radius: 28px; overflow: hidden; background: var(--white); }
+.nav-entete { view-transition-name: entete-demo; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px clamp(16px, 3vw, 32px); border-bottom: 1px solid var(--line); background: var(--white); }
+.nav-entete nav { display: flex; gap: 4px; flex-wrap: wrap; }
+.nav-entete nav span { display: inline-flex; min-height: 40px; align-items: center; padding: 0 14px; border-radius: 999px; font-size: 15px; font-weight: 500; }
+.nav-entete nav span.actif { background: var(--surface); font-weight: 600; }
+.vue { view-transition-name: page-demo; }
+.vue-catalogue { background: var(--surface); padding: clamp(24px, 4vw, 48px); display: flex; flex-direction: column; gap: 24px; }
+.vue-catalogue h1, .vue-fiche h1 { font-size: clamp(32px, 3.4vw, 48px); line-height: 1.06; letter-spacing: -.02em; font-weight: 700; }
+.grille { display: flex; flex-wrap: wrap; gap: 20px; }
+.vue-fiche { display: flex; flex-direction: column; }
+.fiche-entete { background: var(--ink); color: var(--white); padding: clamp(32px, 5vw, 64px) clamp(24px, 4vw, 48px); display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
+.fiche-entete .chip { background: transparent; border: 1px solid var(--line-dark-strong); color: var(--white); }
+.fiche-entete p { color: var(--soft-dark); max-width: 600px; font-size: clamp(17px, 1.45vw, 21px); }
+.fiche-corps { padding: clamp(24px, 4vw, 48px); display: flex; flex-direction: column; gap: 8px; }
+.retour { align-self: flex-start; }
+/* Élément partagé : même nom sur le titre de la carte et le titre de la fiche (seul l'élément visible compte). */
+.vt-titre { view-transition-name: titre-formation; width: fit-content; }
+
+/* Démonstration : seules la zone « page » et le titre partagé s'animent, le reste du document ne bouge pas. */
+::view-transition-group(root) { animation: none; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+::view-transition { pointer-events: none; }
+/* En-tête fixe pendant la transition. */
+::view-transition-group(entete-demo) { animation: none; z-index: 100; }
+::view-transition-old(entete-demo) { display: none; }
+::view-transition-new(entete-demo) { animation: none; }
+/* Fondu enchaîné : sortie rapide, entrée plus douce et décalée. */
+::view-transition-old(page-demo) { animation: var(--duration-fast) var(--ease-out) both vt-sortie; }
+::view-transition-new(page-demo) { animation: var(--duration-enter) var(--ease-out) var(--duration-fast) both vt-entree; }
+::view-transition-group(page-demo) { animation-duration: var(--duration-slow); }
+@keyframes vt-sortie { to { opacity: 0; } }
+@keyframes vt-entree { from { opacity: 0; } }
+/* Élément partagé : déplacement et changement de taille. */
+::view-transition-group(titre-formation) { animation-duration: var(--duration-slow); animation-timing-function: var(--ease-out); z-index: 50; }
+::view-transition-old(titre-formation), ::view-transition-new(titre-formation) { height: 100%; width: auto; object-fit: none; }
+::view-transition-old(titre-formation) { animation: var(--duration-fast) var(--ease-out) both vt-sortie; }
+::view-transition-new(titre-formation) { animation: var(--duration-slow) var(--ease-out) both vt-entree; }
+
+/* ---------- 6. Admin ---------- */
+.admin { width: 100%; border-radius: 28px; overflow: hidden; border: 1px solid var(--line); }
+.admin-entete { background: var(--ink); color: var(--white); padding: 10px 24px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.admin-entete button { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 0; background: transparent; color: var(--white); font: 500 15px var(--font-sans); cursor: pointer; }
+.admin-entete button[aria-current="page"] { background: #2a2a2e; font-weight: 600; }
+.admin-vue { view-transition-name: admin-demo; padding: 32px 24px; display: flex; flex-direction: column; gap: 12px; min-height: 180px; }
+::view-transition-old(admin-demo) { animation: var(--duration-fast) var(--ease-out) both vt-sortie; }
+::view-transition-new(admin-demo) { animation: var(--duration-enter) var(--ease-out) var(--duration-fast) both vt-entree; }
+
+/* ---------- 5. Apparition au défilement (approuvée le 1er décembre 2026) ---------- */
+@keyframes revele { from { opacity: 0; translate: 0 16px; } }
+@supports (animation-timeline: view()) {
+  .revele { animation: revele linear both; animation-timeline: view(); animation-range: entry 0% entry 40%; }
+}
+html.reduit .revele { animation: none; }
+@media (prefers-reduced-motion: reduce) { .revele { animation: none; } }
+.defilement { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.bloc { background: var(--surface); border-radius: 28px; padding: 32px; min-height: 220px; display: flex; flex-direction: column; gap: 10px; }
+.espace-defilement { min-height: 60vh; display: grid; place-items: center; color: var(--muted); border: 1px dashed var(--pill-border); border-radius: 28px; text-align: center; padding: 24px; }
+
+/* ---------- 7. Exclus ---------- */
+.liste-exclus { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+
+/* Repli de la simulation « réduire » pour les transitions entre pages. */
+html.reduit ::view-transition-group(*), html.reduit ::view-transition-old(*), html.reduit ::view-transition-new(*) { animation-duration: 0s !important; animation-delay: 0s !important; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 0s !important; animation-delay: 0s !important; }
+}
+
+@media (max-width: 640px) {
+  .carte { min-height: 0; padding: 24px; }
+  .nav-entete nav { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="statut">
+  <span><strong>APPROUVÉE</strong> · 1<sup>er</sup> décembre 2026 · Mouvement et animations (charte §11)</span>
+  <span>Approuvée le 1<sup>er</sup> décembre 2026</span>
+</div>
+
+<div class="barre" role="group" aria-label="Réglages de la démonstration">
+  <label><input type="checkbox" id="opt-reduit"> Simuler « réduire les animations »</label>
+  <label><input type="checkbox" id="opt-lent"> Ralentir ×5 (pour observer)</label>
+  <span class="note" id="note-vt"></span>
+</div>
+
+<main>
+
+  <section class="demo" aria-labelledby="t-jetons">
+    <p class="eyebrow">0 · Fondations</p>
+    <h2 id="t-jetons">Jetons de mouvement</h2>
+    <p class="intro">Trois durées et une courbe, déclarées dans <code>globals.css</code>. Avec la préférence « réduire les animations », toutes les durées tombent à 0 : les états changent, rien ne bouge. Aucune bibliothèque JavaScript : CSS et <code>&lt;ViewTransition&gt;</code> de React.</p>
+    <p class="spec"><code>--duration-fast</code> 150 ms (survol, appui, sortie) · <code>--duration-base</code> 200 ms (menu, message) · <code>--duration-slow</code> 300 ms (élément partagé) · <code>--ease-out</code> <code>cubic-bezier(0.2, 0, 0, 1)</code></p>
+  </section>
+
+  <section class="demo" aria-labelledby="t-boutons">
+    <p class="eyebrow">1 · Survol, focus, appui</p>
+    <h2 id="t-boutons">Boutons</h2>
+    <p class="intro">Fondu de l'opacité au survol (déjà en place), flèche qui avance de 2 px au survol et au focus clavier, léger enfoncement au clic. Le contour de focus, lui, apparaît instantanément.</p>
+    <div class="zone">
+      <a class="btn btn-primaire" href="#t-boutons">Créer un compte
+        <svg class="fleche" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+      <a class="btn btn-contour" href="#t-boutons">Voir les formations</a>
+      <a class="btn btn-lien" href="#t-boutons">Voir le catalogue
+        <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+      <button class="btn btn-pastille" type="button">
+        <span class="disque"><svg class="fleche" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+        S'inscrire à une session</button>
+    </div>
+    <div class="zone dark">
+      <a class="btn btn-accent" href="#t-boutons">Créer un compte
+        <svg class="fleche" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+      <a class="btn btn-contour-sombre" href="#t-boutons">Copier le lien</a>
+    </div>
+    <p class="spec">Propriétés animées : <code>opacity</code>, <code>translate</code> (flèche, 2 px), <code>scale</code> (0,98 au clic). Durée 150 ms. Le vert ne bouge pas : seule l'icône noire dans le disque avance.</p>
+  </section>
+
+  <section class="demo" aria-labelledby="t-cartes">
+    <p class="eyebrow">1 · Survol, focus, appui</p>
+    <h2 id="t-cartes">Carte cliquable</h2>
+    <p class="intro">La carte reste plate (pas d'ombre, charte §10) : fondu de l'opacité, chevron qui avance, enfoncement très léger au clic. Contenu réel du catalogue.</p>
+    <div class="zone">
+      <a class="carte" href="#t-cartes">
+        <span class="chips"><span class="chip">80 h</span><span class="chip">Débutant à intermédiaire</span></span>
+        <h3>Gestion des ressources humaines</h3>
+        <p class="resume">Gérer le personnel d'une organisation, du recrutement à la paie, dans le respect du droit du travail.</p>
+        <span class="pied"><span class="label">Prépare à</span><span style="font-size:15px;font-weight:500">aPHR / PHR, SHRM-CP, CIPD niveau 3</span></span>
+        <span class="voir">Voir la fiche <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="demo" aria-labelledby="t-menu">
+    <p class="eyebrow">2 · Ce qui s'ouvre</p>
+    <h2 id="t-menu">Menu mobile (390 px)</h2>
+    <p class="intro">Ouverture en fondu avec un glissement de 8 px vers le bas (200 ms), fermeture plus rapide (150 ms). L'icône passe de ☰ à ✕ en fondu avec un quart de tour. En CSS seulement : <code>@starting-style</code> et <code>transition-behavior: allow-discrete</code> (Tailwind v4 : <code>starting:</code> et <code>transition-discrete</code>). Échap ferme le menu, comme aujourd'hui.</p>
+    <div class="zone">
+      <div class="telephone">
+        <div class="tel-entete">
+          <span class="logo">Investnow</span>
+          <button class="btn-menu" type="button" id="btn-menu" aria-expanded="false" aria-controls="menu-demo" aria-label="Ouvrir le menu">
+            <svg class="ico-ouvrir" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <svg class="ico-fermer" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div class="menu-mobile" id="menu-demo" hidden>
+          <nav aria-label="Menu principal (démonstration)">
+            <a href="#t-menu">En savoir plus</a>
+            <a href="#t-menu" class="actif" aria-current="page">Nos formations</a>
+            <a href="#t-menu">Nos actions</a>
+            <a href="#t-menu">Actualités</a>
+            <a href="#t-menu" class="connexion">Se connecter</a>
+          </nav>
+        </div>
+        <div class="tel-page">
+          <span class="label">Catalogue</span>
+          <h1>Nos formations</h1>
+          <p style="color:var(--muted)">Le contenu de la page reste en place : le menu se pose par-dessus, sans décaler la mise en page.</p>
+        </div>
+      </div>
+    </div>
+    <p class="spec">Changement par rapport au code actuel : le menu passe en superposition (<code>position: absolute</code> sous l'en-tête) pour ne pas pousser la page pendant l'animation. Le comportement clavier et lecteur d'écran (<code>hidden</code>, <code>aria-expanded</code>) ne change pas.</p>
+  </section>
+
+  <section class="demo" aria-labelledby="t-retours">
+    <p class="eyebrow">3 · Retours d'action</p>
+    <h2 id="t-retours">Copie, statut, erreur</h2>
+    <p class="intro">Le message apparaît en fondu avec un glissement de 4 px (200 ms). L'annonce aux lecteurs d'écran (<code>aria-live</code>, <code>role="status"</code>) est inchangée et immédiate : l'animation ne retarde rien.</p>
+    <div class="zone">
+      <button class="btn btn-contour copier" type="button" id="btn-copier">
+        <span class="etat" aria-live="polite" id="copier-etat">Copier le lien</span>
+      </button>
+      <form class="formulaire" id="form-demo" novalidate>
+        <label for="champ-demo">Adresse e-mail</label>
+        <input class="champ" id="champ-demo" type="email" autocomplete="email" aria-describedby="erreur-demo">
+        <div class="zone-erreur" id="erreur-demo"></div>
+        <div><button class="btn btn-primaire" type="submit">Envoyer le lien</button></div>
+        <div role="status" class="zone-statut" id="statut-demo"></div>
+      </form>
+    </div>
+    <p class="spec">Essayez « Envoyer le lien » champ vide (erreur), puis avec une adresse (message de statut). Formulaire et message de statut repris de « Mot de passe oublié » ; le texte d'erreur reste à rédiger avec la validation des formulaires.</p>
+  </section>
+
+  <section class="demo" aria-labelledby="t-pages">
+    <p class="eyebrow">4 · Entre deux pages</p>
+    <h2 id="t-pages">Catalogue → fiche de formation</h2>
+    <p class="intro">Fondu enchaîné court : l'ancienne page sort en 150 ms, la nouvelle entre en 210 ms juste après. L'en-tête ne bouge pas. Le titre de la carte se déplace jusqu'au titre de la fiche (élément partagé, 300 ms) : on voit que c'est la même formation. Dans le site : <code>&lt;ViewTransition name="formation-…"&gt;</code> sur la carte et sur la fiche.</p>
+    <div class="navigateur">
+      <div class="nav-entete">
+        <span class="logo">Investnow</span>
+        <nav aria-hidden="true"><span>En savoir plus</span><span class="actif">Nos formations</span><span>Nos actions</span><span>Actualités</span></nav>
+      </div>
+      <div class="vue vue-catalogue" id="vue-catalogue">
+        <h1>Nos formations</h1>
+        <div class="grille">
+          <a class="carte" href="#fiche" id="lien-fiche">
+            <span class="chips"><span class="chip">80 h</span><span class="chip">Débutant à intermédiaire</span></span>
+            <h3 class="vt-titre">Gestion des ressources humaines</h3>
+            <p class="resume">Gérer le personnel d'une organisation, du recrutement à la paie, dans le respect du droit du travail.</p>
+            <span class="voir">Voir la fiche <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span>
+          </a>
+        </div>
+      </div>
+      <div class="vue vue-fiche" id="vue-fiche" hidden>
+        <div class="fiche-entete dark">
+          <a class="btn btn-lien retour" href="#catalogue" id="lien-retour" style="color:var(--white)">Retour au catalogue</a>
+          <span class="chips"><span class="chip">80 h</span><span class="chip">Débutant à intermédiaire</span></span>
+          <h1 class="vt-titre">Gestion des ressources humaines</h1>
+          <p>Gérez le personnel d'une organisation, du recrutement à la paie, dans le respect du droit du travail.</p>
+        </div>
+        <div class="fiche-corps">
+          <span class="label">Durée</span>
+          <p>80 heures, sur 10 semaines (8 h par semaine)</p>
+        </div>
+      </div>
+    </div>
+    <p class="spec">Le même principe s'applique aux actualités (carte d'article → article). Le retour arrière du navigateur rejoue le fondu ; sans prise en charge de l'API View Transitions, la page change simplement sans animation.</p>
+  </section>
+
+  <section class="demo" aria-labelledby="t-admin">
+    <p class="eyebrow">4 · Entre deux pages</p>
+    <h2 id="t-admin">Admin : fondu seulement</h2>
+    <p class="intro">L'admin est un outil de travail : fondu enchaîné entre les rubriques, sans élément partagé ni déplacement.</p>
+    <div class="admin">
+      <div class="admin-entete dark">
+        <span class="logo" style="color:var(--white);margin-right:12px">Investnow</span>
+        <button type="button" data-vue="sessions" aria-current="page">Sessions</button>
+        <button type="button" data-vue="actualites">Actualités</button>
+      </div>
+      <div class="admin-vue" id="admin-vue">
+        <h3 style="font-size:28px">Sessions</h3>
+        <p style="color:var(--muted)">[Liste des sessions]</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo" aria-labelledby="t-defilement">
+    <p class="eyebrow">5 · Défilement · APPROUVÉ le 1<sup>er</sup> décembre 2026</p>
+    <h2 id="t-defilement">Apparition au défilement</h2>
+    <p class="intro">Sur les pages publiques, les blocs d'une section apparaissent en fondu avec un glissement de 16 px quand ils entrent dans l'écran. L'animation suit le défilement (<code>animation-timeline: view()</code>), en CSS natif : aucun JavaScript, rien à télécharger. Jamais sur le premier écran, les formulaires, l'espace membre ni l'admin.</p>
+    <div class="espace-defilement">Faites défiler vers le bas</div>
+    <div class="defilement">
+      <div class="bloc revele"><span class="label">Formation</span><h3 style="font-size:26px">Gestion des ressources humaines</h3><p style="color:var(--muted)">80 h · Débutant à intermédiaire</p></div>
+      <div class="bloc revele"><span class="label">Formation</span><h3 style="font-size:26px">[Formation 2]</h3><p style="color:var(--muted)">[Durée · niveau]</p></div>
+      <div class="bloc revele"><span class="label">Formation</span><h3 style="font-size:26px">[Formation 3]</h3><p style="color:var(--muted)">[Durée · niveau]</p></div>
+    </div>
+    <p class="spec">Le contenu est visible par défaut : sans prise en charge du navigateur (Firefox aujourd'hui) ou avec « réduire les animations », les blocs sont simplement là. L'animation étant liée au défilement, elle se rejoue à l'envers si l'on remonte jusqu'à faire sortir le bloc par le bas ; c'est le prix d'une solution sans JavaScript. « Ralentir ×5 » n'a pas d'effet ici : la vitesse est celle du défilement.</p>
+  </section>
+
+  <section class="demo" aria-labelledby="t-exclus">
+    <p class="eyebrow">Hors proposition</p>
+    <h2 id="t-exclus">Ce qu'on n'anime pas</h2>
+    <ul class="liste-exclus intro">
+      <li>Parallaxe, apparition au défilement en JavaScript ou qui masque le contenu tant qu'elle n'a pas joué.</li>
+      <li>Compteurs de chiffres animés, carrousels automatiques, animations en boucle ou de plus de 5 secondes.</li>
+      <li>Vert qui clignote, pulse ou se déplace pour lui-même (un petit élément vert peut suivre le bloc qui le contient au défilement).</li>
+      <li>Contour de focus, cases à cocher, e-mails.</li>
+    </ul>
+  </section>
+</main>
+
+<script>
+(() => {
+  const html = document.documentElement;
+  const vtOk = typeof document.startViewTransition === "function";
+  document.getElementById("note-vt").textContent = vtOk
+    ? "Ce navigateur prend en charge les transitions entre pages."
+    : "Ce navigateur ne prend pas en charge les transitions entre pages : la section 4 change sans animation (comportement prévu).";
+  document.getElementById("opt-reduit").addEventListener("change", (e) => html.classList.toggle("reduit", e.target.checked));
+  document.getElementById("opt-lent").addEventListener("change", (e) => html.classList.toggle("lent", e.target.checked));
+
+  const transition = (maj) => (vtOk ? document.startViewTransition(maj) : maj());
+
+  // Menu mobile
+  const btnMenu = document.getElementById("btn-menu");
+  const menu = document.getElementById("menu-demo");
+  const basculer = (ouvert) => {
+    btnMenu.setAttribute("aria-expanded", String(ouvert));
+    btnMenu.setAttribute("aria-label", ouvert ? "Fermer le menu" : "Ouvrir le menu");
+    menu.hidden = !ouvert;
+  };
+  btnMenu.addEventListener("click", () => basculer(menu.hidden));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !menu.hidden) { basculer(false); btnMenu.focus(); } });
+  menu.style.position = "absolute"; menu.style.left = "0"; menu.style.right = "0"; menu.style.zIndex = "1";
+
+  // Copier le lien
+  const etat = document.getElementById("copier-etat");
+  let minuteur;
+  const check = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>';
+  document.getElementById("btn-copier").addEventListener("click", () => {
+    etat.innerHTML = check + "<span>Lien copié</span>";
+    etat.classList.remove("apparait"); void etat.offsetWidth; etat.classList.add("apparait");
+    clearTimeout(minuteur);
+    minuteur = setTimeout(() => { etat.textContent = "Copier le lien"; etat.classList.remove("apparait"); void etat.offsetWidth; etat.classList.add("apparait"); }, 2500);
+  });
+
+  // Formulaire : erreur puis statut
+  const champ = document.getElementById("champ-demo");
+  const erreur = document.getElementById("erreur-demo");
+  const statut = document.getElementById("statut-demo");
+  const alerte = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="margin-top:2px"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>';
+  document.getElementById("form-demo").addEventListener("submit", (e) => {
+    e.preventDefault();
+    statut.innerHTML = "";
+    if (!champ.value.includes("@")) {
+      champ.setAttribute("aria-invalid", "true");
+      erreur.innerHTML = '<p class="erreur apparait">' + alerte + "<span>[Message d'erreur du champ]</span></p>";
+      champ.focus();
+      return;
+    }
+    champ.removeAttribute("aria-invalid");
+    erreur.innerHTML = "";
+    statut.innerHTML = '<p class="statut-msg apparait">' + check.replace('aria-hidden="true"', 'aria-hidden="true" style="margin-top:2px"') + "<span>Votre demande est prête à être envoyée. L'envoi sera actif à la mise en ligne du site.</span></p>";
+  });
+
+  // Catalogue ↔ fiche
+  const cat = document.getElementById("vue-catalogue");
+  const fiche = document.getElementById("vue-fiche");
+  document.getElementById("lien-fiche").addEventListener("click", (e) => {
+    e.preventDefault();
+    transition(() => { cat.hidden = true; fiche.hidden = false; })?.finished?.then(() => document.getElementById("lien-retour").focus({ preventScroll: true }));
+    if (!vtOk) document.getElementById("lien-retour").focus({ preventScroll: true });
+  });
+  document.getElementById("lien-retour").addEventListener("click", (e) => {
+    e.preventDefault();
+    transition(() => { fiche.hidden = true; cat.hidden = false; })?.finished?.then(() => document.getElementById("lien-fiche").focus({ preventScroll: true }));
+    if (!vtOk) document.getElementById("lien-fiche").focus({ preventScroll: true });
+  });
+
+  // Admin
+  const vue = document.getElementById("admin-vue");
+  const contenus = {
+    sessions: '<h3 style="font-size:28px">Sessions</h3><p style="color:var(--muted)">[Liste des sessions]</p>',
+    actualites: '<h3 style="font-size:28px">Actualités</h3><p style="color:var(--muted)">[Liste des articles]</p>',
+  };
+  document.querySelectorAll(".admin-entete button").forEach((b) => b.addEventListener("click", () => {
+    if (b.getAttribute("aria-current") === "page") return;
+    transition(() => {
+      document.querySelectorAll(".admin-entete button").forEach((x) => x.removeAttribute("aria-current"));
+      b.setAttribute("aria-current", "page");
+      vue.innerHTML = contenus[b.dataset.vue];
+    });
+  }));
+})();
+</script>
+</body>
+</html>

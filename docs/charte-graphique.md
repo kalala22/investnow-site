@@ -180,3 +180,46 @@ Bibliothèque `lucide-react`, trait de 2 px, 16 à 24 px. Icône purement décor
 - Textes en gris plus clair que `muted` sur fond clair.
 - Polices autres qu'Inter et Inter Tight.
 - Émojis, illustrations génériques, chiffres inventés.
+
+## 11. Mouvement
+
+> Statut : APPROUVÉE le 1er décembre 2026, avec la maquette `design/maquettes/propositions/animations.html`.
+
+Le mouvement explique, il ne décore pas : il confirme une action, montre ce qui s'ouvre ou relie deux écrans. Un écran sans animation doit rester entièrement compréhensible.
+
+### Jetons
+
+| Jeton | Valeur | Usage |
+|---|---|---|
+| `--duration-fast` | 150 ms | Survol, appui, sortie d'un élément |
+| `--duration-base` | 200 ms | Ouverture d'un menu, message qui apparaît |
+| `--duration-slow` | 300 ms | Élément partagé entre deux pages |
+| `--duration-enter` | 210 ms | Entrée de la nouvelle page (après la sortie de l'ancienne en 150 ms) |
+| `--ease-out` | `cubic-bezier(0.2, 0, 0, 1)` | Courbe par défaut : départ vif, arrivée douce |
+
+### Règles
+
+- N'animer que l'opacité et la transformation (`opacity`, `transform`, `translate`, `scale`) : fluide même sur un téléphone modeste, sans décaler la mise en page.
+- Déplacements courts : 8 px au plus pour un élément qui apparaît, 2 px pour une flèche au survol. Enfoncement au clic : `scale(0.98)` pour un bouton, `scale(0.99)` pour une carte. Seule rotation admise : le quart de tour des icônes ☰ / ✕ du menu mobile.
+- Durée : 300 ms au plus (400 ms pour une transition entre pages). Une sortie est plus rapide qu'une entrée.
+- Le focus n'est jamais animé : il apparaît instantanément.
+- L'animation ne porte jamais seule une information et ne retarde jamais une action.
+- Préférence « réduire les animations » (`prefers-reduced-motion: reduce`) : toutes les durées tombent à 0, transitions entre pages comprises.
+- Navigateur sans prise en charge (View Transitions) : la page change sans animation, rien ne casse.
+- Pas de bibliothèque d'animation JavaScript : CSS et `<ViewTransition>` de React.
+
+### Où
+
+- Boutons et cartes cliquables : fondu au survol, flèche qui avance de 2 px, enfoncement au clic.
+- Menu mobile : fondu et glissement de 8 px à l'ouverture, bascule ☰ / ✕ en fondu avec un quart de tour.
+- Retours d'action : « Lien copié », message de statut et erreurs de formulaire apparaissent en fondu.
+- Entre deux pages publiques : fondu enchaîné court, en-tête fixe ; la carte d'une formation ou d'un article se transforme en en-tête de sa page (élément partagé).
+- Admin : fondu enchaîné seulement.
+- Défilement (pages publiques) : les blocs d'une section apparaissent en fondu avec un glissement de 16 px quand ils entrent dans l'écran. En CSS natif (`animation-timeline: view()`), seulement si le navigateur le prend en charge ; jamais sur le premier écran (bandeau d'accueil, en-tête de page), ni sur les formulaires, l'espace membre ou l'admin. Le contenu est visible par défaut : sans prise en charge ou avec « réduire les animations », rien n'est masqué.
+- E-mails : aucune animation.
+
+### À ne pas faire
+
+- Parallaxe, compteurs de chiffres animés, carrousels automatiques, apparition au défilement en JavaScript ou qui masque le contenu tant qu'elle n'a pas joué.
+- Animation en boucle ou de plus de 5 secondes.
+- Vert qui clignote, pulse ou se déplace pour lui-même (bouton vert qui glisse, flèche verte qui avance, grande surface verte qui apparaît en glissant). Un petit élément vert (icône, numéro d'étape) peut suivre le bloc qui le contient quand celui-ci apparaît au défilement.
