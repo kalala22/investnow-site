@@ -13,6 +13,11 @@ import { getFicheCommune, getFormation, getFormations, getSessionsByFormation } 
 
 type Props = { params: Promise<{ slug: string }> };
 
+// Navigation bloquante assumée (params lus hors <Suspense>) : la page arrive en une fois, ce qui
+// permet au titre partagé avec la carte de glisser (ViewTransition). À revoir avec <Suspense> et
+// un préchargement par lien quand l'API sera branchée.
+export const instant = false;
+
 // Seules les formations qui ont une fiche existent : tout autre slug renvoie une 404
 // via notFound() dans la page (dynamicParams n'est pas compatible avec cacheComponents).
 export async function generateStaticParams() {

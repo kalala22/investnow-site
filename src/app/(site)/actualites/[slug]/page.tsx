@@ -12,6 +12,11 @@ import { getArticle, getArticles, getAutresArticles, getTextesActualites } from 
 
 type Props = { params: Promise<{ slug: string }> };
 
+// Navigation bloquante assumée (params lus hors <Suspense>) : la page arrive en une fois, ce qui
+// permet au titre partagé avec la carte de glisser (ViewTransition). À revoir avec <Suspense> et
+// un préchargement par lien quand l'API sera branchée.
+export const instant = false;
+
 export async function generateStaticParams() {
   const articles = await getArticles({ publiesSeulement: true });
   return articles.map((article) => ({ slug: article.slug }));
