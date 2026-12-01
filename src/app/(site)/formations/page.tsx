@@ -59,7 +59,7 @@ export default async function FormationsPage() {
           ))}
         </div>
         {bientot.map((formation) => (
-          <FormationBientotCard key={formation.slug} formation={formation} />
+          <FormationBientotCard key={formation.slug} formation={formation} className="revele" />
         ))}
       </Section>
 
@@ -67,7 +67,7 @@ export default async function FormationsPage() {
         <Heading level="section" className="max-w-[760px]">
           {catalogue.etapes.titre}
         </Heading>
-        <StepList variant="bubbles" items={catalogue.etapes.liste} />
+        <StepList variant="bubbles" items={catalogue.etapes.liste} itemClassName="revele" />
       </Section>
 
       <Section tone="dark" stack={false}>

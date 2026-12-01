@@ -104,6 +104,7 @@ export default async function ActualitesPage({ searchParams }: Props) {
                 article={article}
                 photoPlaceholder={textes.photo}
                 titleAs={uneVisible ? "h3" : "h2"}
+                className={uneVisible ? "revele" : undefined}
               />
             ))}
           </div>

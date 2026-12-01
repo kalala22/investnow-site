@@ -14,6 +14,8 @@ export type StepListProps = {
   /** Taille du titre de l'étape : 26 px (défaut) ou 24 px. */
   titleSize?: "md" | "sm";
   className?: string;
+  /** Classes de chaque étape (ex. `revele` pour l'apparition au défilement). */
+  itemClassName?: string;
 };
 
 /** Liste ordonnée d'étapes avec filet au-dessus de chaque étape (Makizar, « trois étapes » du catalogue). */
@@ -23,6 +25,7 @@ export function StepList({
   headings = true,
   titleSize = "md",
   className,
+  itemClassName,
 }: StepListProps) {
   const TitleTag = headings ? "h3" : "span";
   return (
@@ -38,6 +41,7 @@ export function StepList({
           className={cx(
             "flex flex-col border-t border-divider pt-6",
             variant === "bubbles" ? "items-start gap-3.5" : "gap-3",
+            itemClassName,
           )}
         >
           {variant === "bubbles" ? (

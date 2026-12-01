@@ -82,7 +82,7 @@ export default async function NosActionsPage() {
         <SectionIntro id="programmes-titre" title={autresProgrammes.titre} text={autresProgrammes.texte} />
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(420px,100%),1fr))] gap-6">
           {autresProgrammes.liste.map((programme, index) => (
-            <Card key={index} as="article" tone="white" padding="roomy" gap={2}>
+            <Card key={index} as="article" tone="white" padding="roomy" gap={2} className="revele">
               <h3 className={cx(titre3, "mb-3 text-[30px] leading-[1.12]")}>{programme.nom}</h3>
               <dl className="m-0 flex flex-col">
                 {programme.details.map((detail) => (
@@ -110,18 +110,23 @@ export default async function NosActionsPage() {
         <SectionIntro id="realisations-titre" title={realisations.titre} text={realisations.texte} />
         <StatList>
           {realisations.chiffres.map((chiffre) => (
-            <StatItem key={chiffre.libelle} value={chiffre.valeur} label={chiffre.libelle} />
+            <StatItem
+              key={chiffre.libelle}
+              value={chiffre.valeur}
+              label={chiffre.libelle}
+              className="revele"
+            />
           ))}
         </StatList>
         <div className="grid-cards">
-          <figure className="m-0 flex min-h-70 flex-col justify-between gap-8 rounded-card bg-surface p-8 tone-surface">
+          <figure className="revele m-0 flex min-h-70 flex-col justify-between gap-8 rounded-card bg-surface p-8 tone-surface">
             <blockquote className={cx(titre3, "text-[24px] leading-[1.25]")}>
               {realisations.temoignage.citation}
             </blockquote>
             <figcaption className="text-small text-fg-muted">{realisations.temoignage.auteur}</figcaption>
           </figure>
           {realisations.photos.map((photo, index) => (
-            <Placeholder key={index} description={photo} radius="card" className="min-h-70" />
+            <Placeholder key={index} description={photo} radius="card" className="revele min-h-70" />
           ))}
         </div>
       </Section>

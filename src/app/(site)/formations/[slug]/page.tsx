@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { ViewTransition } from "react";
 import { Check, Lock } from "lucide-react";
 
 import { Section } from "@/components/layout";
@@ -78,17 +79,20 @@ export default async function FicheFormationPage({ params }: Props) {
                   </li>
                 ))}
             </ul>
-            <h1
-              className={cx(
-                titreBold,
-                "tracking-[-0.024em] break-words",
-                titreLong
-                  ? "text-[clamp(34px,4.6vw,66px)] leading-[1.04]"
-                  : "text-[clamp(44px,6vw,88px)] leading-none",
-              )}
-            >
-              {formation.titre}
-            </h1>
+            {/* Élément partagé avec le titre de la carte (FormationCard). */}
+            <ViewTransition name={`formation-${formation.slug}`} share="morph" default="none">
+              <h1
+                className={cx(
+                  titreBold,
+                  "max-w-full tracking-[-0.024em] break-words",
+                  titreLong
+                    ? "text-[clamp(34px,4.6vw,66px)] leading-[1.04]"
+                    : "text-[clamp(44px,6vw,88px)] leading-none",
+                )}
+              >
+                {formation.titre}
+              </h1>
+            </ViewTransition>
             <p className="m-0 max-w-[620px] text-[clamp(18px,1.6vw,23px)] leading-[1.45] text-fg-muted">
               {formation.accroche}
             </p>
@@ -171,7 +175,7 @@ export default async function FicheFormationPage({ params }: Props) {
             {formation.niveauxCecrl.map((niveau) => (
               <li
                 key={niveau.code}
-                className="flex flex-wrap items-baseline gap-x-6 gap-y-1.5 border-t border-divider py-[22px]"
+                className="revele flex flex-wrap items-baseline gap-x-6 gap-y-1.5 border-t border-divider py-[22px]"
               >
                 <span className="w-10 flex-none font-display text-[22px] font-semibold">{niveau.code}</span>
                 <span className="flex-[0_0_140px] text-[19px] font-semibold">{niveau.nom}</span>
@@ -210,7 +214,7 @@ export default async function FicheFormationPage({ params }: Props) {
           {formation.modules.map((module, index) => (
             <li
               key={module.titre}
-              className="flex items-baseline gap-x-4 border-t border-divider py-[22px] sm:gap-x-6"
+              className="revele flex items-baseline gap-x-4 border-t border-divider py-[22px] sm:gap-x-6"
             >
               <span
                 aria-hidden="true"
@@ -235,13 +239,14 @@ export default async function FicheFormationPage({ params }: Props) {
         stack={false}
         containerClassName="grid grid-cols-[repeat(auto-fit,minmax(min(420px,100%),1fr))] gap-6"
       >
-        <FicheListCard titre={commune.methodesTitre}>
+        <FicheListCard titre={commune.methodesTitre} className="revele">
           <SimpleList items={formation.methodes} />
         </FicheListCard>
         <EvaluationCard
           titre={commune.evaluationTitre}
           criteres={formation.evaluation}
           seuil={formation.seuil}
+          className="revele"
         />
       </Section>
 
@@ -261,7 +266,7 @@ export default async function FicheFormationPage({ params }: Props) {
           {formation.certifications.map((certification) => (
             <li
               key={`${certification.organisme}-${certification.nom}`}
-              className="flex flex-col gap-2.5 border-t border-divider pt-6"
+              className="revele flex flex-col gap-2.5 border-t border-divider pt-6"
             >
               <span className="text-pastille leading-normal tracking-[0.06em] text-fg-muted uppercase">
                 {certification.organisme}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ViewTransition } from "react";
 import { notFound } from "next/navigation";
 
 import { Section } from "@/components/layout";
@@ -41,7 +42,12 @@ export default async function ArticlePage({ params }: Props) {
             items={[{ label: textesPage.surtitre, href: "/actualites" }, { label: article.titre }]}
           />
           <Chip className="self-start">{article.categorieDetail.etiquette}</Chip>
-          <Heading level="pageLarge">{article.titre}</Heading>
+          {/* Élément partagé avec le titre de la carte (ArticleCard, FeaturedArticle). */}
+          <ViewTransition name={`article-${article.slug}`} share="morph" default="none">
+            <Heading level="pageLarge" className="w-fit max-w-full break-words">
+              {article.titre}
+            </Heading>
+          </ViewTransition>
           {article.date ? <p className="m-0 text-small text-fg-muted">{article.date}</p> : null}
           <ArticlePhoto
             article={article}
@@ -89,7 +95,12 @@ export default async function ArticlePage({ params }: Props) {
           </div>
           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-x-6 gap-y-10">
             {autres.map((autre) => (
-              <ArticleCard key={autre.id} article={autre} photoPlaceholder={textesPage.photo} />
+              <ArticleCard
+                key={autre.id}
+                article={autre}
+                photoPlaceholder={textesPage.photo}
+                className="revele"
+              />
             ))}
           </div>
         </Section>

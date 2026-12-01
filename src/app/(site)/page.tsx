@@ -94,7 +94,7 @@ export default async function AccueilPage() {
           {mission.piliers.map((pilier, index) => {
             const Icone = iconesPiliers[index] ?? BookOpen;
             return (
-              <Card as="li" key={pilier.titre}>
+              <Card as="li" key={pilier.titre} className="revele">
                 <span
                   aria-hidden="true"
                   className="inline-flex size-13 items-center justify-center rounded-full bg-ink text-accent"
@@ -126,6 +126,7 @@ export default async function AccueilPage() {
               key={formation.slug}
               formation={formation}
               libellePrepareA={catalogue.libellePrepareA}
+              className="revele"
             />
           ))}
         </div>
@@ -143,7 +144,7 @@ export default async function AccueilPage() {
             {makizar.action}
           </Button>
         </SplitIntro>
-        <StepList items={makizar.etapes} />
+        <StepList items={makizar.etapes} itemClassName="revele" />
       </Section>
 
       {/* Dernières actualités */}
@@ -163,6 +164,7 @@ export default async function AccueilPage() {
               key={article.id}
               article={article}
               photoPlaceholder={textesActualites.page.photo}
+              className="revele"
             />
           ))}
         </div>

@@ -1,8 +1,9 @@
+import { ViewTransition } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 
-import { Chip, Placeholder, cx } from "@/components/ui";
+import { Chip, Placeholder, chevronNudge, cx } from "@/components/ui";
 import type { ArticleAvecCategorie } from "@/lib/types";
 
 export type ArticlePhotoProps = {
@@ -51,6 +52,8 @@ export type ArticleCardProps = {
   photoPlaceholder: string;
   /** Balise du titre, pour garder l'ordre des titres de la page (h3 par défaut). */
   titleAs?: "h2" | "h3";
+  /** Classes du lien (ex. `revele` pour l'apparition au défilement). */
+  className?: string;
 };
 
 /** Carte d'article : photo, catégorie (étiquette au singulier), titre, date. Un seul lien. */
@@ -58,17 +61,24 @@ export function ArticleCard({
   article,
   photoPlaceholder,
   titleAs: Titre = "h3",
+  className,
 }: ArticleCardProps) {
   return (
     <Link
       href={`/actualites/${article.slug}`}
-      className="flex flex-col items-start gap-3.5 hover:opacity-90"
+      className={cx(
+        "group flex flex-col items-start gap-3.5 transition-[opacity,scale] hover:opacity-90 active:scale-[0.99]",
+        className,
+      )}
     >
       <ArticlePhoto article={article} placeholder={photoPlaceholder} />
       <Chip className="mt-1.5">{article.categorieDetail.etiquette}</Chip>
-      <Titre className="m-0 font-display text-[24px] leading-[1.2] font-semibold tracking-[-0.012em]">
-        {article.titre}
-      </Titre>
+      {/* Élément partagé : le titre de la carte devient le titre (h1) de l'article. */}
+      <ViewTransition name={`article-${article.slug}`} share="morph" default="none">
+        <Titre className="m-0 w-fit max-w-full font-display text-[24px] break-words leading-[1.2] font-semibold tracking-[-0.012em]">
+          {article.titre}
+        </Titre>
+      </ViewTransition>
       {article.date ? <p className="m-0 text-small text-fg-muted">{article.date}</p> : null}
     </Link>
   );
@@ -91,7 +101,7 @@ export function FeaturedArticle({
   return (
     <Link
       href={`/actualites/${article.slug}`}
-      className="flex flex-wrap items-center gap-x-[clamp(32px,5vw,72px)] gap-y-8 rounded-[clamp(28px,3vw,44px)] bg-surface p-[clamp(16px,2vw,28px)] tone-surface hover:opacity-90"
+      className="group flex flex-wrap items-center gap-x-[clamp(32px,5vw,72px)] gap-y-8 rounded-[clamp(28px,3vw,44px)] bg-surface p-[clamp(16px,2vw,28px)] tone-surface transition-[opacity,scale] hover:opacity-90 active:scale-[0.99]"
     >
       <ArticlePhoto
         article={article}
@@ -106,14 +116,16 @@ export function FeaturedArticle({
           <Chip variant="positive">{etiquetteUne}</Chip>
           <Chip variant="onSurface">{article.categorieDetail.etiquette}</Chip>
         </span>
-        <h2 className="m-0 font-display text-[clamp(28px,3vw,44px)] leading-[1.08] font-bold tracking-[-0.02em]">
-          {article.titre}
-        </h2>
+        <ViewTransition name={`article-${article.slug}`} share="morph" default="none">
+          <h2 className="m-0 w-fit max-w-full font-display text-[clamp(28px,3vw,44px)] break-words leading-[1.08] font-bold tracking-[-0.02em]">
+            {article.titre}
+          </h2>
+        </ViewTransition>
         <p className="m-0 text-fg-muted">{article.resume}</p>
         {article.date ? <p className="m-0 text-small text-fg-muted">{article.date}</p> : null}
         <span className="inline-flex min-h-11 items-center gap-1.5 text-body font-semibold">
           {actionLire}
-          <ChevronRight aria-hidden="true" size={18} strokeWidth={2.2} />
+          <ChevronRight aria-hidden="true" size={18} strokeWidth={2.2} className={chevronNudge} />
         </span>
       </div>
     </Link>

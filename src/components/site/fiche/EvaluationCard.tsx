@@ -12,16 +12,18 @@ export type EvaluationCardProps = {
   titre: string;
   criteres: CritereEvaluation[];
   seuil: string;
+  /** Classes de la carte (ex. `revele`). */
+  className?: string;
 };
 
 /**
  * Carte « Évaluation » d'une fiche. Avec pourcentages : barre de répartition et légende.
  * Sans pourcentage (Langues) : simple liste des épreuves, comme la carte « Méthodes ».
  */
-export function EvaluationCard({ titre, criteres, seuil }: EvaluationCardProps) {
+export function EvaluationCard({ titre, criteres, seuil, className }: EvaluationCardProps) {
   const avecPourcentages = criteres.every((c) => typeof c.pourcentage === "number");
   return (
-    <FicheListCard titre={titre}>
+    <FicheListCard titre={titre} className={className}>
       {avecPourcentages ? (
         <>
           <div aria-hidden="true" className="flex h-3.5 gap-1">
@@ -61,9 +63,18 @@ export function EvaluationCard({ titre, criteres, seuil }: EvaluationCardProps) 
 }
 
 /** Carte blanche à titre de 30 px (Méthodes pédagogiques, Évaluation), sur section `surface`. */
-export function FicheListCard({ titre, children }: { titre: string; children: ReactNode }) {
+export function FicheListCard({
+  titre,
+  className,
+  children,
+}: {
+  titre: string;
+  /** Classes de la carte (ex. `revele`). */
+  className?: string;
+  children: ReactNode;
+}) {
   return (
-    <Card tone="white" padding="roomy" gap={6}>
+    <Card tone="white" padding="roomy" gap={6} className={className}>
       <h2 className={cx(titre3, "text-[30px] leading-[1.12]")}>{titre}</h2>
       {children}
     </Card>

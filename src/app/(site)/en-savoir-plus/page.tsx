@@ -89,7 +89,7 @@ export default async function EnSavoirPlusPage() {
         <SectionIntro id="equipe-titre" title={equipe.titre} text={equipe.texte} />
         <ul className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-x-6 gap-y-10 p-0">
           {equipe.membres.map((membre, index) => (
-            <li key={index} className="flex flex-col gap-1.5">
+            <li key={index} className="revele flex flex-col gap-1.5">
               <Placeholder description={membre.photo} ratio="1 / 1" className="mb-3" />
               <h3 className={cx(titre3, "text-[22px] leading-[1.2]")}>{membre.nom}</h3>
               <p className="m-0 text-small font-semibold">{membre.fonction}</p>
@@ -104,7 +104,7 @@ export default async function EnSavoirPlusPage() {
         <SectionIntro id="partenaires-titre" title={partenaires.titre} text={partenaires.texte} />
         <ul className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-6 p-0">
           {partenaires.liste.map((partenaire, index) => (
-            <li key={index} className="flex flex-col gap-1.5 rounded-card bg-white p-6 tone-white">
+            <li key={index} className="revele flex flex-col gap-1.5 rounded-card bg-white p-6 tone-white">
               <Placeholder description={partenaire.logo} radius="info" className="mb-3 h-24" />
               <h3 className="m-0 text-body font-semibold">{partenaire.nom}</h3>
               <p className="m-0 text-small text-fg-muted">{partenaire.domaine}</p>
