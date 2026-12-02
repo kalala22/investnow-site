@@ -21,8 +21,10 @@ const columns = [
   },
 ] as const;
 
-const columnTitle = "m-0 mb-2 text-pastille leading-normal uppercase tracking-[0.06em] text-fg-muted";
-const footerLink = "flex min-h-11 items-center text-small hover:underline hover:underline-offset-4";
+const columnTitle =
+  "m-0 mb-2 text-pastille leading-normal uppercase tracking-[0.06em] text-fg-muted";
+const footerLink =
+  "flex min-h-11 items-center text-small hover:underline hover:underline-offset-4";
 
 /** Pied de page public, toujours noir : logo fond sombre, colonnes Investnow / Formations / Contact, mentions légales. */
 export async function SiteFooter() {
@@ -40,8 +42,8 @@ export async function SiteFooter() {
               className="h-[30px] w-auto"
             />
             <p className="m-0 max-w-[300px] text-small text-fg-muted">
-              ONG sans but lucratif basée à Kinshasa, au service de l&apos;écosystème entrepreneurial
-              africain.
+              ONG basée à Kinshasa, au service de l&apos;écosystème
+              entrepreneurial africain.
             </p>
           </div>
 
@@ -63,9 +65,13 @@ export async function SiteFooter() {
           <div className="flex flex-[0_1_260px] flex-col">
             <h2 className={columnTitle}>Contact</h2>
             <address className="flex flex-col not-italic">
-              <p className="m-0 py-2.5 text-small">Kinshasa, République démocratique du Congo</p>
+              <p className="m-0 py-2.5 text-small">
+                Kinshasa, République démocratique du Congo
+              </p>
               <p className="m-0 py-2.5 text-small">[Numéro officiel]</p>
-              <p className="m-0 py-2.5 text-small">[Adresse e-mail officielle]</p>
+              <p className="m-0 py-2.5 text-small">
+                [Adresse e-mail officielle]
+              </p>
             </address>
             <Link
               href="/contact"
@@ -78,7 +84,10 @@ export async function SiteFooter() {
 
         <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t border-divider pt-6 text-[14px] text-fg-muted">
           <span>© {year} Investnow · [Liens des réseaux sociaux]</span>
-          <Link href="/mentions-legales" className="inline-flex min-h-11 items-center hover:underline hover:underline-offset-4">
+          <Link
+            href="/mentions-legales"
+            className="inline-flex min-h-11 items-center hover:underline hover:underline-offset-4"
+          >
             Mentions légales
           </Link>
         </div>
